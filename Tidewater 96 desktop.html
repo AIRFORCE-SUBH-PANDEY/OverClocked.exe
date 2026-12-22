@@ -195,26 +195,17 @@ const helpMenu=[['About Tidewater 96',about]];
 
 /* apps */
 const APPS={
-google:{title:'Google Search',icon:'search',pos:[130,45,740,530],menu:(w,id)=>({File:fileMenu(id),Help:helpMenu}),
+google:{title:'Web Search',icon:'search',pos:[130,45,740,530],menu:(w,id)=>({File:fileMenu(id),Help:helpMenu}),
 build(b,status,w){
  b.style.padding='0';b.style.overflow='auto';
- b.innerHTML='<div style="padding:18px;background:white;min-height:100%;font:14px Arial,sans-serif;color:#202124"><h2 style="font-size:27px;margin:0 0 10px;color:#1a73e8">Google Search</h2><p>Live web search inside OverClocked.exe</p><details id="gsettings"><summary style="cursor:pointer">Search engine setup</summary><p>Enter your Google Programmable Search Engine ID (cx). Configure the engine to search the web in Google’s control panel.</p><form id="gsetup" style="display:flex;gap:6px;flex-wrap:wrap"><input name="cx" placeholder="Search engine ID" required style="flex:1;min-width:140px"><button>Save</button></form></details><div id="gnotice" role="status" style="margin:10px 0;color:#555"></div><form id="gquery" style="display:flex;gap:8px;flex-wrap:wrap"><input name="q" aria-label="Search Google" placeholder="Search the web…" required style="flex:1;min-width:120px;padding:9px;border:1px solid #aaa;border-radius:18px"><button>Search</button></form><div id="gresults" style="margin-top:12px"></div></div>';
- const q=s=>b.querySelector(s);let cx='';try{cx=localStorage.getItem('overclocked-google-cx')||''}catch{}
- let loaded=false,loading=false,pending='';
- const notice=q('#gnotice');
- function run(){
-  if(!cx){q('#gsettings').open=true;notice.textContent='Set a Google search engine ID to enable live results.';return}
-  if(loaded){google.search.cse.element.getElement('overclocked-results').execute(pending);notice.textContent='';return}
-  if(loading)return;loading=true;notice.textContent='Loading Google Search…';
-  window.__gcse={parsetags:'explicit',callback:()=>{try{google.search.cse.element.render({div:'overclocked-results',tag:'searchresults-only',gname:'overclocked-results'});loaded=true;loading=false;notice.textContent='';google.search.cse.element.getElement('overclocked-results').execute(pending)}catch(e){loading=false;notice.textContent='Google Search could not initialize: '+e.message}}};
-  q('#gresults').innerHTML='<div id="overclocked-results"></div>';
-  const s=document.createElement('script');s.async=true;s.src='https://cse.google.com/cse.js?cx='+encodeURIComponent(cx);s.onerror=()=>{loading=false;notice.textContent='Google Search could not load. Check your connection and engine ID.'};document.head.append(s);
- }
- q('#gsetup').elements.cx.value=cx;
- q('#gsetup').onsubmit=e=>{e.preventDefault();const next=q('#gsetup').elements.cx.value.trim();if(!next)return;if((loaded||loading)&&next!==cx){notice.textContent='Close and reopen the app after changing the engine ID.'}cx=next;try{localStorage.setItem('overclocked-google-cx',cx)}catch{}q('#gsettings').open=false;notice.textContent='Search engine ID saved.'};
- q('#gquery').onsubmit=e=>{e.preventDefault();pending=q('#gquery').elements.q.value.trim();if(pending)run()};
- if(!cx){q('#gsettings').open=true;notice.textContent='Set up your Google search engine ID once to display live results here.'}
- status('Google Search','Live web search');
+ b.innerHTML='<div style="padding:18px;background:#fff;min-height:100%;font:14px Arial,sans-serif;color:#202124"><h2 style="margin:0 0 8px;color:#1a73e8">Web Search</h2><p>Live web results inside OverClocked.exe</p><form id="wsquery" style="display:flex;gap:8px;flex-wrap:wrap"><input name="q" aria-label="Search the web" placeholder="Search the web…" required style="flex:1;min-width:120px;padding:10px;border:1px solid #aaa;border-radius:18px"><button>Search</button></form><p id="wsnotice" role="status"></p><details id="wssettings"><summary style="cursor:pointer">Search provider setup</summary><p>Enter a SearXNG instance URL with JSON search enabled. Results are from the instance, not Google.</p><form id="wssetup" style="display:flex;gap:6px;flex-wrap:wrap"><input name="endpoint" type="url" placeholder="https://your-instance.example" required style="flex:1;min-width:140px;padding:8px"><button>Save</button></form><p>Public instances may block browser requests or JSON output. Use an instance you trust.</p></details><div id="wsresults" style="margin-top:12px"></div></div>';
+ const q=s=>b.querySelector(s), notice=q('#wsnotice'), results=q('#wsresults');let endpoint='',serial=0;
+ try{endpoint=localStorage.getItem('overclocked-web-endpoint')||''}catch{}
+ q('#wssetup').elements.endpoint.value=endpoint;
+ if(!endpoint){q('#wssettings').open=true;notice.textContent='Configure a search provider to enable live results.'}
+ q('#wssetup').onsubmit=e=>{e.preventDefault();try{const u=new URL(q('#wssetup').elements.endpoint.value.trim());if(u.protocol!=='https:')throw Error('Use an HTTPS instance URL.');endpoint=u.href;try{localStorage.setItem('overclocked-web-endpoint',endpoint)}catch{}q('#wssettings').open=false;notice.textContent='Search provider saved.'}catch(err){notice.textContent=err.message}};
+ q('#wsquery').onsubmit=async e=>{e.preventDefault();const term=q('#wsquery').elements.q.value.trim();if(!term)return;if(!endpoint){q('#wssettings').open=true;notice.textContent='Configure a search provider first.';return}const n=++serial;results.replaceChildren();notice.textContent='Searching…';try{const u=new URL(endpoint);u.pathname=u.pathname.replace(/\\/$/,'')+'/search';u.search='';u.searchParams.set('q',term);u.searchParams.set('format','json');const res=await fetch(u.href,{headers:{Accept:'application/json'}});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(n!==serial)return;const items=Array.isArray(data.results)?data.results:[];notice.textContent=items.length+' results';for(const item of items){let url;try{url=new URL(item.url);if(!['https:','http:'].includes(url.protocol))continue}catch{continue}const box=document.createElement('div');box.style.cssText='margin:14px 0;padding:10px 0;border-bottom:1px solid #ddd';const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title||url.hostname;link.style.cssText='font-size:18px;color:#1a0dab';const host=document.createElement('div');host.textContent=url.hostname;host.style.color='#28713c';const snippet=document.createElement('p');snippet.textContent=item.content||'';box.append(host,link,snippet);results.append(box)}}catch(err){if(n===serial)notice.textContent='Search failed: '+err.message+'. Check the provider URL, JSON setting and browser CORS access.'}};
+ status('Web Search','Live web search');
 }},
 
 finder:{title:'Smart Campus Finder',icon:'orders',pos:[130,35,800,560],
