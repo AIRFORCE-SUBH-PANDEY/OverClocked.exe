@@ -195,8 +195,28 @@ const helpMenu=[['About Tidewater 96',about]];
 
 /* apps */
 const APPS={
-google:{title:'Google Search',icon:'search',pos:[160,70,600,340],menu:(w,id)=>({File:fileMenu(id),Help:helpMenu}),
-build(b,status,w){b.innerHTML=`<div style="padding:22px;max-width:650px;margin:auto"><h2 style="margin:0 0 8px;font-size:28px;color:#173c91">Google Search</h2><p>Search the web from Tidewater 96.</p><form style="display:flex;gap:8px;flex-wrap:wrap"><input name="q" aria-label="Search Google" placeholder="Search Google…" required style="flex:1;min-width:120px;padding:8px"><button type="submit">Search</button></form><p style="font-size:13px">Results open in a new browser tab.</p></div>`;const f=$('form',b);f.onsubmit=e=>{e.preventDefault();const q=f.elements.q.value.trim();if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer')};status('Google Search','Web search');}},
+google:{title:'Google Search',icon:'search',pos:[130,45,740,530],menu:(w,id)=>({File:fileMenu(id),Help:helpMenu}),
+build(b,status,w){
+ b.style.padding='0';b.style.overflow='auto';
+ b.innerHTML='<div style="padding:18px;background:white;min-height:100%;font:14px Arial,sans-serif;color:#202124"><h2 style="font-size:27px;margin:0 0 10px;color:#1a73e8">Google Search</h2><p>Live web search inside OverClocked.exe</p><details id="gsettings"><summary style="cursor:pointer">Search engine setup</summary><p>Enter your Google Programmable Search Engine ID (cx). Configure the engine to search the web in Google’s control panel.</p><form id="gsetup" style="display:flex;gap:6px;flex-wrap:wrap"><input name="cx" placeholder="Search engine ID" required style="flex:1;min-width:140px"><button>Save</button></form></details><div id="gnotice" role="status" style="margin:10px 0;color:#555"></div><form id="gquery" style="display:flex;gap:8px;flex-wrap:wrap"><input name="q" aria-label="Search Google" placeholder="Search the web…" required style="flex:1;min-width:120px;padding:9px;border:1px solid #aaa;border-radius:18px"><button>Search</button></form><div id="gresults" style="margin-top:12px"></div></div>';
+ const q=s=>b.querySelector(s);let cx='';try{cx=localStorage.getItem('overclocked-google-cx')||''}catch{}
+ let loaded=false,loading=false,pending='';
+ const notice=q('#gnotice');
+ function run(){
+  if(!cx){q('#gsettings').open=true;notice.textContent='Set a Google search engine ID to enable live results.';return}
+  if(loaded){google.search.cse.element.getElement('overclocked-results').execute(pending);notice.textContent='';return}
+  if(loading)return;loading=true;notice.textContent='Loading Google Search…';
+  window.__gcse={parsetags:'explicit',callback:()=>{try{google.search.cse.element.render({div:'overclocked-results',tag:'searchresults-only',gname:'overclocked-results'});loaded=true;loading=false;notice.textContent='';google.search.cse.element.getElement('overclocked-results').execute(pending)}catch(e){loading=false;notice.textContent='Google Search could not initialize: '+e.message}}};
+  q('#gresults').innerHTML='<div id="overclocked-results"></div>';
+  const s=document.createElement('script');s.async=true;s.src='https://cse.google.com/cse.js?cx='+encodeURIComponent(cx);s.onerror=()=>{loading=false;notice.textContent='Google Search could not load. Check your connection and engine ID.'};document.head.append(s);
+ }
+ q('#gsetup').elements.cx.value=cx;
+ q('#gsetup').onsubmit=e=>{e.preventDefault();const next=q('#gsetup').elements.cx.value.trim();if(!next)return;if((loaded||loading)&&next!==cx){notice.textContent='Close and reopen the app after changing the engine ID.'}cx=next;try{localStorage.setItem('overclocked-google-cx',cx)}catch{}q('#gsettings').open=false;notice.textContent='Search engine ID saved.'};
+ q('#gquery').onsubmit=e=>{e.preventDefault();pending=q('#gquery').elements.q.value.trim();if(pending)run()};
+ if(!cx){q('#gsettings').open=true;notice.textContent='Set up your Google search engine ID once to display live results here.'}
+ status('Google Search','Live web search');
+}},
+
 finder:{title:'Smart Campus Finder',icon:'orders',pos:[130,35,800,560],
 menu:(w,id)=>({File:fileMenu(id),Help:helpMenu}),
 build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document.createElement('iframe');f.src='smart-campus.html?v=firebase-2';f.title='Smart Campus Lost and Found';f.style.cssText='width:100%;height:100%;border:0;display:block;background:white;user-select:text';b.append(f);status('Smart Campus Lost & Found','Standalone app')}},
