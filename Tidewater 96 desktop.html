@@ -290,8 +290,8 @@ $('#clock').onclick=()=>open('cal');
 
 /* boot: open the working set */
 setLook();
-(phone()?['over']:['tasks','orders','chart','over']).forEach(open);
-const tip=el(`<div id="balloon" role="status"><b>Welcome to Tidewater 96</b><br>${phone()?'Open more programs from the Start button.':'Double-click an icon or press Start to open more programs.'}<button aria-label="Dismiss tip">✕</button></div>`);document.body.append(tip);$('button',tip).onclick=()=>tip.remove();setTimeout(()=>tip.remove(),7000);
+// Start with an empty desktop. Open applications only when selected by the user.
+const tip=el(`<div id="balloon" role="status"><b>Welcome to Tidewater 96</b><br>${phone()?'Open programs from the Start button.':'Double-click an icon or press Start to open a program.'}<button aria-label="Dismiss tip">✕</button></div>`);document.body.append(tip);$('button',tip).onclick=()=>tip.remove();setTimeout(()=>tip.remove(),7000);
 </script>
 
 </body></html>
