@@ -202,53 +202,8 @@ menu:(w,id)=>({File:fileMenu(id),Help:helpMenu}),
 build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document.createElement('iframe');f.src='smart-campus.html?v=firebase-2';f.title='Smart Campus Lost and Found';f.style.cssText='width:100%;height:100%;border:0;display:block;background:white;user-select:text';b.append(f);status('Smart Campus Lost & Found','Standalone app')}},
 
 railways:{title:'Indian Railways',icon:'rail',pos:[85,22,850,590],
-menu:(w,id)=>({File:fileMenu(id),Help:[['About Indian Railways Desk',()=>status('Indian Railways Desk','Official enquiry links')],...helpMenu]}),
-build(b,status,w){
-b.style.padding='0';b.style.overflow='auto';
-b.innerHTML=`<style>
-.railapp{min-height:100%;background:#f4f0e6;color:#14283e;font-family:Arial,sans-serif}
-.railhero{background:linear-gradient(115deg,#102c4e,#174b69);color:#fff;padding:20px 22px 16px;position:relative;overflow:hidden}
-.railhero:after{content:'भारतीय रेल';position:absolute;right:18px;bottom:-9px;font-size:46px;font-weight:900;color:#ffffff12;letter-spacing:2px}
-.railbrand{display:flex;align-items:center;gap:12px}.railemblem{width:44px;height:44px;border:2px solid #e9b95b;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#f3c76a}
-.railbrand small{display:block;color:#c9d9e6;letter-spacing:2px;font-size:10px;margin-bottom:3px}.railbrand strong{font-size:22px;letter-spacing:.5px}
-.railstrip{height:5px;background:linear-gradient(90deg,#e88b32 0 33%,#fff 33% 66%,#25834d 66%)}
-.railcontent{padding:16px;max-width:1000px;margin:auto}.railboard{background:#10283e;color:#f6d66f;padding:10px 14px;border:3px solid #c5a45a;box-shadow:inset 0 0 0 1px #f6d66f;margin-bottom:14px;font-family:monospace;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.railgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.railcard{background:#fff;border:1px solid #d9d0bf;border-top:4px solid #1d5671;padding:14px;border-radius:3px;box-shadow:0 2px 6px #1b2b3b12;min-width:0}
-.railcard h3{margin:0 0 5px;font-size:16px;color:#173e59}.railmuted{font-size:12px;color:#647482;margin:0 0 12px}
-.railfield{display:flex;gap:7px;flex-wrap:wrap}.railfield input{flex:1;min-width:0;width:100%;padding:10px;border:1px solid #b8c4c9;border-radius:3px;font:14px Arial;background:#fff;color:#14283e}
-.railbtn{background:#174d6a;color:#fff;border:0;padding:10px 13px;border-radius:3px;font-weight:700;cursor:pointer}.railbtn.gold{background:#b77a25}.railquick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.railquick a{display:block;text-decoration:none;text-align:center;background:#e9e4d8;border:1px solid #d4c9b4;color:#173e59;padding:11px 6px;font-size:12px;font-weight:700}
-.railfoot{font-size:11px;color:#65737d;line-height:1.5;padding:14px 2px}.railnotice{background:#fff6df;border-left:4px solid #d18a2d;padding:10px 12px;font-size:12px;line-height:1.5;margin-top:12px}
-@media(max-width:560px){.railgrid{grid-template-columns:1fr}.railhero{padding:15px}.railbrand strong{font-size:18px}.railquick{grid-template-columns:1fr}.railcontent{padding:10px}}
-</style>
-<div class="railapp">
-<div class="railhero"><div class="railbrand"><div class="railemblem">✥</div><div><small>GOVERNMENT OF INDIA • RAILWAY ENQUIRY DESK</small><strong>INDIAN RAILWAYS</strong></div></div></div>
-<div class="railstrip"></div>
-<div class="railcontent">
-<div class="railboard"><span>● PASSENGER INFORMATION SYSTEM</span><span id="railclock">--:--:--</span><span>सुरक्षित यात्रा • HAPPY JOURNEY</span></div>
-<div class="railgrid">
-<section class="railcard"><h3>🚆 Train Search</h3><p class="railmuted">Find train schedules, routes and running information.</p><form id="railtrain"><div class="railfield"><input name="q" placeholder="Train name or 5-digit number" aria-label="Train name or number" required><button class="railbtn">SEARCH</button></div></form></section>
-<section class="railcard"><h3>🎫 PNR Enquiry</h3><p class="railmuted">Check your ticket reservation status on the official portal.</p><form id="railpnr"><div class="railfield"><input name="pnr" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Enter 10-digit PNR" aria-label="10 digit PNR" required><button class="railbtn gold">CHECK PNR</button></div></form></section>
-<section class="railcard"><h3>🧭 Plan a Journey</h3><p class="railmuted">Search trains between two stations.</p><form id="railroute"><div class="railfield"><input name="from" placeholder="From station / city" required><input name="to" placeholder="To station / city" required><button class="railbtn">FIND TRAINS</button></div></form></section>
-<section class="railcard"><h3>📍 Station Enquiry</h3><p class="railmuted">Look up station facilities, codes and arrival/departure boards.</p><form id="railstation"><div class="railfield"><input name="station" placeholder="Station name or code" required><button class="railbtn">FIND STATION</button></div></form></section>
-</div>
-<div class="railquick">
-<a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" rel="noopener">NTES • LIVE TRAIN STATUS ↗</a>
-<a href="https://www.irctc.co.in/" target="_blank" rel="noopener">IRCTC • BOOKINGS ↗</a>
-<a href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en" target="_blank" rel="noopener">OFFICIAL PNR ↗</a>
-</div>
-<div class="railnotice"><b>Passenger information:</b> This app opens official Indian Railways enquiry services for live results. It does not generate train timings, seat availability or PNR status itself.</div>
-<div class="railfoot">An independent passenger utility interface. Not an official Indian Railways application. Always verify journey details on official railway services before travel.</div>
-</div></div>`;
-const elq=(id)=>b.querySelector('#'+id);
-const go=q=>window.open(q,'_blank','noopener,noreferrer');
-elq('railtrain').onsubmit=e=>{e.preventDefault();const q=e.currentTarget.elements.q.value.trim();if(q)go('https://www.google.com/search?q='+encodeURIComponent('site:indianrail.gov.in OR site:enquiry.indianrail.gov.in train '+q+' schedule running status'))};
-elq('railpnr').onsubmit=e=>{e.preventDefault();go('https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en')};
-elq('railroute').onsubmit=e=>{e.preventDefault();const f=e.currentTarget.elements.from.value.trim(),t=e.currentTarget.elements.to.value.trim();go('https://www.google.com/search?q='+encodeURIComponent('Indian Railways trains from '+f+' to '+t+' official'))};
-elq('railstation').onsubmit=e=>{e.preventDefault();const q=e.currentTarget.elements.station.value.trim();go('https://www.google.com/search?q='+encodeURIComponent(q+' railway station code Indian Railways official'))};
-const tick=()=>{const c=elq('railclock');if(c)c.textContent=new Date().toLocaleTimeString('en-IN',{hour12:false})};tick();const timer=setInterval(tick,1000);w.onclose=()=>clearInterval(timer);
-status('Indian Railways Desk','Official enquiry links');
-}},
+menu:(w,id)=>({File:fileMenu(id),Help:[['About Indian Railways Desk',()=>status('Indian Railways Desk','Firebase railway simulation')],...helpMenu]}),
+build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document.createElement('iframe');f.src='railway-desk.html';f.title='Indian Railways base model';f.style.cssText='width:100%;height:100%;border:0;display:block;background:#f4efe2;user-select:text';b.append(f);status('Indian Railways Desk','Firebase railway model')}},
 over:{title:'Sales Overview',icon:'over',pos:[100,10,370,300],menu:(w,id)=>({File:fileMenu(id),View:[7,30,90].map(n=>[`Last ${n} days`,()=>setRange(n)]),Help:helpMenu}),
 build(b,status,w){b.innerHTML=`<fieldset><legend>Period</legend><div class="row">${[7,30,90].map(n=>`<label><input type="radio" name="rg" value="${n}"> ${n} days</label>`).join(' ')}</div></fieldset><div class="stats"></div>`;
 $$('input',b).forEach(i=>i.onchange=()=>setRange(+i.value));
