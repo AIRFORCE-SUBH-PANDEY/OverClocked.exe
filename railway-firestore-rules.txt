@@ -1,0 +1,7 @@
+Add this match block inside the existing match /databases/{database}/documents block in Firebase Console > Firestore > Rules. Preserve existing rules for other apps, then publish. Anonymous Authentication must be enabled. This is a per-user demo model; data is not shared between users.
+
+match /railwayModels/{userId} {
+  allow read, write: if request.auth != null && request.auth.uid == userId;
+}
+
+Do not replace your existing rules with this snippet. Firestore creates the document on the first saved change. The client uses transactions to check capacity. This is a prototype, not a production booking system.
