@@ -200,8 +200,29 @@ build(b,status,w){
  b.style.padding='0';b.style.overflow='auto';
  b.innerHTML='<div style="padding:16px;background:#fff;min-height:100%;font:14px Arial,sans-serif;color:#202124"><h2 style="margin:0 0 8px;color:#1a73e8">Google Search</h2><form id="gc-query" style="display:flex;gap:8px;flex-wrap:wrap"><input name="q" aria-label="Search Google" placeholder="Search the web…" required style="flex:1;min-width:120px;padding:10px;border:1px solid #aaa;border-radius:18px"><button>Search</button></form><p id="gc-status" role="status">Loading Google Search…</p><div id="gc-results"></div><div id="gc-browser" hidden><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button id="gc-back">Back to results</button><span id="gc-address" style="overflow-wrap:anywhere"></span></div><p>Some websites do not allow embedded viewing.</p><iframe id="gc-page" title="Website preview" sandbox="allow-scripts allow-forms" style="width:100%;height:420px;border:1px solid #aaa"></iframe></div></div>';
  const q=s=>b.querySelector(s),notice=q('#gc-status'),results=q('#gc-results'),browser=q('#gc-browser'),frame=q('#gc-page');let pending='',engine=null;
- function showResults(){frame.removeAttribute('src');browser.hidden=true;results.hidden=false;notice.textContent=''}
- function preview(raw){let u;try{u=new URL(raw);if(!['https:','http:'].includes(u.protocol))return}catch{return}results.hidden=true;browser.hidden=false;q('#gc-address').textContent=u.href;frame.src=u.href;notice.textContent='Website preview inside desktop'}
+ function showResults(){frame.removeAttribute('src');frame.hidden=true;const panel=q('#gc-github');if(panel)panel.hidden=true;browser.hidden=true;results.hidden=false;notice.textContent=''}
+ async function preview(raw){let u;try{u=new URL(raw);if(!['https:','http:'].includes(u.protocol))return}catch{return}results.hidden=true;browser.hidden=false;q('#gc-address').textContent=u.href;notice.textContent='Website preview inside desktop';
+ const host=u.hostname.toLowerCase();
+ if(host==='github.com'||host==='www.github.com'){
+  frame.hidden=true;
+  let panel=q('#gc-github');if(!panel){panel=document.createElement('div');panel.id='gc-github';browser.append(panel)}
+  panel.hidden=false;panel.textContent='Loading public GitHub information…';
+  try{
+   const parts=u.pathname.split('/').filter(Boolean);
+   const api=parts.length===0?'https://api.github.com':parts.length===1?'https://api.github.com/users/'+encodeURIComponent(parts[0]):'https://api.github.com/repos/'+encodeURIComponent(parts[0])+'/'+encodeURIComponent(parts[1].replace(/\\.git$/,''));
+   const response=await fetch(api,{headers:{Accept:'application/vnd.github+json'}});
+   if(!response.ok)throw Error('GitHub API HTTP '+response.status);
+   const data=await response.json();if(browser.hidden||q('#gc-address').textContent!==u.href)return;
+   panel.replaceChildren();const title=document.createElement('h2');title.textContent=data.full_name||data.login||'GitHub';panel.append(title);
+   const desc=document.createElement('p');desc.textContent=data.description||data.bio||'Public GitHub information';panel.append(desc);
+   for(const [label,val] of [['Stars',data.stargazers_count],['Forks',data.forks_count],['Public repositories',data.public_repos],['Language',data.language],['Followers',data.followers]]){if(val!==undefined&&val!==null){const line=document.createElement('p');line.textContent=label+': '+val;panel.append(line)}}
+   if(parts.length>=2){const read=await fetch(api+'/readme',{headers:{Accept:'application/vnd.github.raw+json'}});if(read.ok){const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';pre.textContent=await read.text();panel.append(pre)}}
+   notice.textContent='GitHub public data preview · not the full website';
+  }catch(err){panel.textContent='Could not load public GitHub data: '+err.message;notice.textContent='Preview unavailable. Return to results to try another link.'}
+ }else{
+  const panel=q('#gc-github');if(panel)panel.hidden=true;frame.hidden=false;frame.src=u.href;
+  notice.textContent='Embedded preview; some sites block this view.';
+ }}
  q('#gc-back').onclick=showResults;
  b.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(!link||!results.contains(link))return;let u;try{u=new URL(link.href);if(u.hostname.endsWith('google.com')&&u.pathname==='/url')u=new URL(u.searchParams.get('q')||u.searchParams.get('url'));if(!['https:','http:'].includes(u.protocol))return}catch{return}e.preventDefault();e.stopPropagation();preview(u.href)},true);
  const execute=()=>{if(!engine)return;showResults();engine.execute(pending)};
