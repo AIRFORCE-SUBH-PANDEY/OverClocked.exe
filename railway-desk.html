@@ -68,5 +68,24 @@ async function save(fn,next){$('#msg').textContent='Saving…';try{if(!online){l
 $('#nav').onclick=e=>{if(e.target.dataset.page){page=e.target.dataset.page;$('#msg').textContent='';render()}};
 $('#view').onclick=e=>{if(e.target.dataset.offset){offset+=Number(e.target.dataset.offset);render();return}if(e.target.dataset.book){let id=e.target.dataset.book;page='Book ticket';render();$('#bookform select').value=id;$('#bookform select').dispatchEvent(new Event('change'));return}let p=e.target.dataset.cancel;if(p&&confirm('Cancel this booking?'))save(s=>{let b=s.bookings.find(b=>b.pnr===p);if(b&&b.status==='Confirmed')b.status='Cancelled'})};
 render();$('#status').textContent='Local demo • Connecting to Firebase in background';
-try{let app=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');let auth=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');fs=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');let a=app.initializeApp(config);let au=auth.getAuth(a);db=fs.getFirestore(a);await new Promise((resolve,reject)=>{let off=auth.onAuthStateChanged(au,u=>{off();if(u)resolve();else auth.signInAnonymously(au).then(resolve,reject)},reject)});ref=fs.doc(db,'railwayModels',au.currentUser.uid);fs.onSnapshot(ref,{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache){online=true;state=upgrade(snap.exists()?snap.data().data:initial())}ready=true;$('#status').textContent=ready?'Connected to Firebase • Railway database':'Waiting for server confirmation';render()},e=>{$('#status').textContent='Local demo • Firebase unavailable: '+(e.code||e.message||'unknown error');online=false;ready=true;render()})}catch(e){$('#status').textContent='Local demo • Firebase unavailable';online=false;ready=true;render()}
+// Report the failing stage rather than hiding SDK, auth and database errors.
+let stage='SDK loading';
+function deadline(p,ms){return Promise.race([p,new Promise((_,reject)=>setTimeout(()=>reject(Error('Timed out')),ms))])}
+function connectionError(e){online=false;ready=true;$('#status').textContent='Local demo • '+stage+' failed: '+(e.code||e.message||'unknown error');render()}
+try{
+ let [app,auth,fire]=await deadline(Promise.all([import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js')]),20000);
+ fs=fire;stage='Authentication';$('#status').textContent='Connecting • Authentication';
+ let a=app.initializeApp(config,'railway-desk'),au=auth.getAuth(a);
+ await deadline(au.authStateReady(),20000);
+ if(!au.currentUser)await deadline(auth.signInAnonymously(au),20000);
+ stage='Firestore';$('#status').textContent='Connecting • Firestore';
+ db=fs.initializeFirestore(a,{experimentalForceLongPolling:true});
+ ref=fs.doc(db,'railwayModels',au.currentUser.uid);
+ fs.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+  if(snap.metadata.fromCache)return;
+  online=true;ready=true;state=upgrade(snap.exists()?snap.data().data:initial());
+  $('#status').textContent='Connected to Firebase • Railway database';render()
+ },connectionError);
+ setTimeout(()=>{if(!online)$('#status').textContent='Local demo • Waiting for Firestore server; check network and rules'},20000);
+}catch(e){connectionError(e)}
 </script></html>
