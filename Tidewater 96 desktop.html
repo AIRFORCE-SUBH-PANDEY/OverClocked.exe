@@ -203,7 +203,7 @@ build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document
 
 railways:{title:'Indian Railways',icon:'rail',pos:[85,22,850,590],
 menu:(w,id)=>({File:fileMenu(id),Help:[['About Indian Railways Desk',()=>status('Indian Railways Desk','Firebase railway simulation')],...helpMenu]}),
-build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document.createElement('iframe');f.src='railway-desk.html?v=20261222-2';f.title='Indian Railways base model';f.style.cssText='width:100%;height:100%;border:0;display:block;background:#f4efe2;user-select:text';b.append(f);status('Indian Railways Desk','Firebase railway model')}},
+build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document.createElement('iframe');f.src='railway-desk.html?v=rail-livery-3';f.title='Indian Railways base model';f.style.cssText='width:100%;height:100%;border:0;display:block;background:#f4efe2;user-select:text';b.append(f);status('Indian Railways Desk','Firebase railway model')}},
 over:{title:'Sales Overview',icon:'over',pos:[100,10,370,300],menu:(w,id)=>({File:fileMenu(id),View:[7,30,90].map(n=>[`Last ${n} days`,()=>setRange(n)]),Help:helpMenu}),
 build(b,status,w){b.innerHTML=`<fieldset><legend>Period</legend><div class="row">${[7,30,90].map(n=>`<label><input type="radio" name="rg" value="${n}"> ${n} days</label>`).join(' ')}</div></fieldset><div class="stats"></div>`;
 $$('input',b).forEach(i=>i.onchange=()=>setRange(+i.value));
