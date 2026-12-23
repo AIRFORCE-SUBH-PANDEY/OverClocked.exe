@@ -30,11 +30,32 @@ button{border-radius:10px}button.primary{background:linear-gradient(120deg,#df38
 .shell.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}.sidebar-collapsed .side{padding:22px 10px;gap:22px}.sidebar-collapsed .brand{justify-content:center;padding:3px 0}.sidebar-collapsed .brand>div:last-child,.sidebar-collapsed .navlabel,.sidebar-collapsed .nav button:not(.active)::after,.sidebar-collapsed .sidefoot{display:none}.sidebar-collapsed .nav button{justify-content:center;padding:13px 5px;font-size:0;gap:0}.sidebar-collapsed .nav button .ico{font-size:19px;width:auto}.sidebar-collapsed .brandmark{width:42px;height:42px}.sidebar-collapsed .menu-toggle span:first-child{transform:translateY(7px) rotate(45deg)}.sidebar-collapsed .menu-toggle span:nth-child(2){opacity:0}.sidebar-collapsed .menu-toggle span:last-child{transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:620px){.shell.sidebar-collapsed{grid-template-columns:1fr}.sidebar-collapsed .side{height:auto;min-height:0;padding:10px 12px;gap:0}.sidebar-collapsed .side .brand{justify-content:flex-start}.sidebar-collapsed .side .brand>div:last-child{display:block}.sidebar-collapsed #nav,.sidebar-collapsed .navlabel,.sidebar-collapsed .sidefoot{display:none}.headingleft{gap:11px}.menu-toggle{width:40px;height:40px;flex-basis:40px}}
 {.shell{grid-template-columns:190px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:620px){.shell{grid-template-columns:1fr}.side{padding:12px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.main{padding:15px}.hero{padding:20px;min-height:0}.heroart{font-size:45px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:24px}.formgrid,.twocol{grid-template-columns:1fr}.top{align-items:flex-start}.clock{display:none}}
+/* SafeRoute layout correction: distinct sidebar and non-overlapping dashboard sections */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+.side{width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+#nav.nav{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;min-width:0}
+#nav.nav button{display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;max-width:100%;min-width:0;min-height:48px;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:12px 13px;border-radius:12px;line-height:1.35}
+#nav.nav button .ico{flex:0 0 22px;width:22px;text-align:center}
+.main{min-width:0;width:100%;max-width:100%;box-sizing:border-box;overflow-x:hidden}
+.content{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.stats{width:100%;max-width:100%;grid-template-columns:repeat(4,minmax(0,1fr));box-sizing:border-box}
+.stats>.stat{min-width:0;max-width:100%;box-sizing:border-box}
+.shell.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}
+.shell.sidebar-collapsed .side{width:76px;padding:22px 9px;align-items:center}
+.shell.sidebar-collapsed .brand{width:100%;justify-content:center;padding:3px 0}
+.shell.sidebar-collapsed .brand>div:not(.brandmark),.shell.sidebar-collapsed .navlabel,.shell.sidebar-collapsed .sidefoot{display:none!important}
+.shell.sidebar-collapsed #nav.nav{display:flex;align-items:center;width:100%;gap:9px}
+.shell.sidebar-collapsed #nav.nav button{width:54px;height:48px;min-height:48px;padding:0;justify-content:center;gap:0;font-size:0;white-space:nowrap;overflow:hidden}
+.shell.sidebar-collapsed #nav.nav button .ico{display:block;flex:0 0 auto;width:auto;font-size:19px}
+.shell.sidebar-collapsed .main{min-width:0}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shell:not(.sidebar-collapsed){grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:700px){.shell,.shell.sidebar-collapsed{grid-template-columns:minmax(0,1fr)}.side,.shell.sidebar-collapsed .side{width:100%;height:auto;min-height:0;padding:12px 14px;gap:12px;border-right:0;border-bottom:1px solid var(--line);align-items:stretch}.brand,.shell.sidebar-collapsed .brand{justify-content:flex-start;padding:0 5px}.brand>div:not(.brandmark),.shell.sidebar-collapsed .brand>div:not(.brandmark){display:block!important}.navlabel{display:none!important}#nav.nav,.shell.sidebar-collapsed #nav.nav{display:flex;flex-direction:row;align-items:stretch;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 0 7px;width:100%}#nav.nav button,.shell.sidebar-collapsed #nav.nav button{display:flex;flex:0 0 auto;width:auto;min-width:max-content;height:auto;min-height:42px;padding:9px 12px;font-size:12px;white-space:nowrap;justify-content:flex-start}#nav.nav button .ico,.shell.sidebar-collapsed #nav.nav button .ico{font-size:16px}.sidefoot{display:none!important}.main{padding:16px;overflow-x:hidden}.headingleft{gap:11px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{min-width:0}.topright{min-width:0}}
+@media(max-width:390px){.stats{grid-template-columns:minmax(0,1fr)}.hero h2{font-size:25px}}
 /* Navigation layout fix: one full-width command per row */
 </style></head><body>
 <div class="shell">
 <aside class="side"><div class="brand"><div class="brandmark">✚</div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
-<div class="navlabel">COMMAND MENU</div><nav id="nav">
+<div class="navlabel">COMMAND MENU</div><nav id="nav" class="nav">
 <button class="active" data-page="Overview"><span class="ico">⌂</span>Overview</button>
 <button data-page="Incidents"><span class="ico">◉</span>Incidents</button>
 <button data-page="Response Teams"><span class="ico">⬡</span>Response Teams</button>
