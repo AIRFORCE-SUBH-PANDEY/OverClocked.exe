@@ -438,7 +438,48 @@ body.lcd-on .lcd-overlay{display:block}
 @media(max-width:900px){.side{padding:9px 12px;flex-direction:column;align-items:flex-start;gap:8px}#nav.nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:5px;padding:2px 0 6px}#nav.nav button{flex:0 0 auto}.main{padding-left:12px;padding-right:12px}.top{margin-top:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.side{position:sticky;padding:8px 9px}.brand strong{font-size:9px}.brand small{font-size:7px}#nav.nav{gap:4px}#nav.nav button{font-size:8px;padding:5px 6px}.main{padding:0 9px 26px}.top{align-items:flex-start;flex-direction:column;gap:9px;padding:9px}.top h1{font-size:10px}.top p{font-size:16px}.topright{width:100%;justify-content:flex-start}.cloud-status{font-size:7px}.hero{padding:14px 12px}.hero h2{font-size:12px}.hero p{font-size:19px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stat{padding:9px}.stat .label{font-size:8px}.stat strong{font-size:13px}.stat small{font-size:15px}.grid2,.twocol{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:1}.toolbar{align-items:stretch}.toolbar input{max-width:none}.maptools{grid-template-columns:1fr}.panel{padding:0 9px 10px}.panelhead{margin:0 -9px 10px;padding:7px 9px}.panelhead h3{font-size:9px}.tablewrap{max-width:100%}.modal{width:min(96vw,620px)}}
 @media(max-width:390px){.stats{grid-template-columns:1fr}.pocket-tools{width:100%}.topright{gap:5px}}
-\n</style></head><body data-palette="daybreak">
+\n
+/* RETRO READABILITY + TEXT SPACING PASS */
+body{font-size:14px;line-height:1.7;letter-spacing:.025em;color:#202b32}
+p{line-height:1.75;letter-spacing:.015em;margin:7px 0 11px}
+small,.muted,.hint,.subtle{font-size:11px;line-height:1.65;letter-spacing:.025em}
+h1,h2,h3,h4{line-height:1.65;letter-spacing:.025em}
+label{display:block;line-height:1.8;letter-spacing:.07em;margin:0 0 5px}
+input,select,textarea{font-size:12px;line-height:1.6;letter-spacing:.02em;min-height:38px}
+textarea{min-height:100px;line-height:1.75}
+button{font-size:10px;line-height:1.7;letter-spacing:.035em;padding:10px 13px}
+.panel{padding:20px}
+.panelhead{padding-bottom:13px;margin-bottom:16px}
+.panelhead h3{line-height:1.9;margin:0 0 5px}
+.panelhead p{margin:5px 0 0;line-height:1.75}
+.formgrid{gap:17px 16px}
+.field{min-width:0;margin-bottom:4px}
+.field label{margin-bottom:7px}
+.content{padding-top:22px}
+.hero{padding:25px 28px;line-height:1.8}
+.hero h2{line-height:1.8;margin:5px 0 10px}
+.hero p{line-height:1.9;margin-top:8px}
+.stat{padding:16px 18px}
+.stat .label{line-height:1.8}
+.stat strong{line-height:1.5;margin:11px 0 7px}
+th{line-height:1.7;padding:13px 11px}
+td{line-height:1.75;padding:13px 11px;font-size:12px}
+.pill{line-height:1.6;padding:5px 8px}
+.modal{line-height:1.75}
+.modal h2{line-height:1.9;margin:0 0 16px}
+.formactions{gap:10px;margin-top:18px}
+.empty{line-height:1.9;padding:18px 12px}
+#nearestInfo{line-height:1.8;margin-top:10px;letter-spacing:.02em}
+@media(max-width:620px){
+ body{font-size:13px;line-height:1.75}
+ .panel{padding:16px}
+ .formgrid{gap:15px}
+ .hero{padding:20px 17px}
+ .hero h2{line-height:1.75}
+ th,td{padding:11px 9px}
+}
+
+</style></head><body data-palette="daybreak">
 <div class="shell">
 <aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
 <div class="navlabel">COMMAND MENU</div><nav id="nav" class="nav">
