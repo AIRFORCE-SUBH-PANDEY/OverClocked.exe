@@ -35,7 +35,7 @@ label{font-family:"Times New Roman",Times,Georgia,serif;font-size:15px;letter-sp
 .top h1{font-family:"Times New Roman",Times,Georgia,serif;font-size:25px;line-height:1.25;letter-spacing:0;font-weight:normal;color:var(--ink);margin:3px 0 4px}
 .top p{font-family:"Times New Roman",Times,Georgia,serif;font-size:14px;color:var(--muted)}
 .topright{gap:10px}
-.clock{background:#fff;border:1px solid var(--line);border-radius:0;color:var(--muted);font-family:"Times New Roman",Times,Georgia,serif}
+.cloud-status{font:12px Arial,sans-serif;letter-spacing:.04em;padding:7px 9px;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap}.cloud-status.online{color:#236342;border-color:#b8c9bd;background:#e8efec}.cloud-status.error{color:#87402f;border-color:#d8b9ad;background:#f5e9e5}\n.clock{background:#fff;border:1px solid var(--line);border-radius:0;color:var(--muted);font-family:"Times New Roman",Times,Georgia,serif}
 .content{padding-top:24px}
 .hero{background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;min-height:0;padding:35px 0 27px;margin:0 0 24px}
 .hero:after{display:none}
@@ -146,7 +146,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
  .brandmark{flex-basis:35px;width:35px;height:35px}
  .top{gap:12px}
  .headingleft{width:100%;gap:11px}
- .topright{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+ .topright{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.cloud-status{order:3;width:100%;text-align:center}
  .clock{min-width:0;flex:1}
  #quickadd{flex:0 0 auto}
  .menu-toggle{flex-basis:36px;width:36px;height:36px;min-width:36px}
@@ -170,8 +170,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <button data-page="Analytics"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg></span>Analytics</button>
 <button data-page="Reports & Data"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></span>Reports & Data</button>
 </nav><div class="sidefoot"><span class="live"></span>LOCAL SYSTEM ACTIVE<br>CSV-FIRST RECORD MANAGEMENT<br><span style="color:#50657d">OVERclocked.exe · SAFE ROUTE MODULE</span></div></aside>
-<main class="main"><header class="top"><div class="headingleft"><button class="menu-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar"><span></span><span></span><span></span></button><div><div class="eyebrow">SAFE ROUTE / CONTROL SYSTEM</div><h1 id="pagetitle">Operations Overview</h1><p id="pagesub">Emergency response status at a glance.</p></div></div><div class="topright"><div class="clock" id="clock"></div><button class="primary" id="quickadd">＋ New Incident</button></div></header><div class="content" id="view"></div></main>
+<main class="main"><header class="top"><div class="headingleft"><button class="menu-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar"><span></span><span></span><span></span></button><div><div class="eyebrow">SAFE ROUTE / CONTROL SYSTEM</div><h1 id="pagetitle">Operations Overview</h1><p id="pagesub">Emergency response status at a glance.</p></div></div><div class="topright"><div class="clock" id="clock"></div><div id="cloudStatus" class="cloud-status" role="status" aria-live="polite">CONNECTING TO CLOUD…</div><button class="primary" id="quickadd">＋ New Incident</button></div></header><div class="content" id="view"></div></main>
 </div><div id="modalroot"></div><div id="toastroot"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storage=(()=>{try{return window.localStorage}catch(e){return null}})();
@@ -183,7 +186,30 @@ function dedupeById(rows,key){const map=new Map();let removed=0;(Array.isArray(r
 function incidentFingerprint(x){return [x.type,x.location,x.date,x.time,x.description].map(v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ')).join('|')}
 function dedupeExactIncidents(rows){const map=new Map();let removed=0;for(const row of rows){const fp=incidentFingerprint(row),old=map.get(fp);if(old){removed++;map.set(fp,{...old,...Object.fromEntries(Object.entries(row).filter(([k,v])=>v!==''&&v!==null&&v!==undefined)),id:old.id})}else map.set(fp,row)}return {rows:[...map.values()],removed}}
 function normalizeDatabase(raw){const byId=dedupeById(raw?.incidents,'id'),byContent=dedupeExactIncidents(byId.rows),teams=dedupeById(raw?.teams,'id'),assignments=dedupeById(raw?.assignments,'id');db={incidents:byContent.rows,teams:teams.rows,assignments:assignments.rows};return byId.removed+byContent.removed+teams.removed+assignments.removed}
-function persist(){try{if(!storage){console.warn('SafeRoute storage unavailable; changes remain in this session');return false}storage.setItem(KEY,JSON.stringify(db));return true}catch(e){console.error('SafeRoute local save failed',e);toast('Save failed: browser storage is unavailable or full');return false}}
+let cloudRef=null,cloudReady=false,cloudWriting=false,cloudUid=null;
+function cloudStatus(message,state=''){const el=$('#cloudStatus');if(el){el.textContent=message;el.className='cloud-status '+state}}
+function persist(){let localOK=true;try{if(storage)storage.setItem(KEY,JSON.stringify(db));else localOK=false}catch(e){localOK=false;console.warn('SafeRoute local save unavailable',e)}if(cloudReady&&cloudRef&&!cloudWriting){cloudRef.set({incidents:db.incidents,teams:db.teams,assignments:db.assignments,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:cloudUid},{merge:true}).then(()=>cloudStatus('CLOUD SYNCED · '+db.incidents.length+' INCIDENTS','online')).catch(e=>{console.error('Cloud save failed',e);cloudStatus('CLOUD SAVE FAILED · '+(e.code||'check rules'),'error');toast('Cloud save failed: '+(e.code||e.message))})}return localOK}
+function saveLocalOnly(){try{storage?.setItem(KEY,JSON.stringify(db))}catch(e){console.warn('Local cache unavailable',e)}}
+function startCloud(){try{
+ const firebaseConfig={apiKey:"AIzaSyDSBs_OQRYtbHdu21GY-27q29r9FPGC3XY",authDomain:"newsignalover.firebaseapp.com",projectId:"newsignalover",storageBucket:"newsignalover.firebasestorage.app",messagingSenderId:"1095403878116",appId:"1:1095403878116:web:4b01b0d2c3061b4f2d5ef1",measurementId:"G-7CEMLGX9XN"};
+ if(!window.firebase){cloudStatus('FIREBASE SDK FAILED TO LOAD','error');return}
+ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+ const auth=firebase.auth(),dbase=firebase.firestore();
+ cloudStatus('SIGNING IN ANONYMOUSLY…');
+ auth.signInAnonymously().catch(e=>{cloudStatus('AUTH FAILED · '+(e.code||'check settings'),'error');console.error(e)});
+ auth.onAuthStateChanged(user=>{
+  if(!user){cloudReady=false;return}
+  cloudUid=user.uid;cloudRef=dbase.collection('saferoute').doc('shared');
+  cloudStatus('CONNECTING TO SHARED DATA…');
+  let first=true;
+  cloudRef.onSnapshot(snap=>{
+   if(first){first=false;if(snap.exists){const data=snap.data()||{};normalizeDatabase(data);syncStatuses();saveLocalOnly();cloudReady=true;render();cloudStatus('LIVE CLOUD SYNC · CONNECTED','online');}
+    else{cloudReady=true;persist();cloudStatus('CLOUD INITIALIZED · CONNECTED','online');}
+   }else if(!cloudWriting){cloudWriting=true;const data=snap.data()||{};normalizeDatabase(data);syncStatuses();saveLocalOnly();render();cloudWriting=false;cloudStatus('LIVE CLOUD SYNC · CONNECTED','online');}
+  },e=>{cloudReady=false;cloudStatus('CLOUD ERROR · '+(e.code||'check Firestore rules'),'error');console.error('Firestore listener',e);});
+ });
+ }catch(e){cloudReady=false;cloudStatus('CLOUD INIT FAILED','error');console.error(e)}}
+
 function load(){try{const raw=JSON.parse(storage?.getItem(KEY)||'null');if(raw&&typeof raw==='object'){const removed=normalizeDatabase(raw);if(removed){persist();setTimeout(()=>toast(removed+' duplicate record(s) merged by ID'),0)}}}catch(e){console.error('SafeRoute data load failed',e);toast('Stored data could not be read. Export or recover your backup before resetting.')}}
 function id(prefix,arr,key){let n=arr.reduce((m,x)=>{const v=String(x[key]||'');const k=Number(v.replace(prefix,''));return v.startsWith(prefix)&&Number.isFinite(k)?Math.max(m,k):m},0)+1;return prefix+String(n).padStart(3,'0')}
 function stamp(){return new Date().toISOString()}
@@ -282,5 +308,5 @@ $('#sidebarToggle').onclick=()=>{const shell=document.querySelector('.shell');sh
 $('#quickadd').onclick=()=>incidentForm();
 $('#clock').textContent=new Date().toLocaleTimeString();
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString(),1000);
-load();syncStatuses();persist();render();
+load();syncStatuses();render();startCloud();
 </script></body></html>
