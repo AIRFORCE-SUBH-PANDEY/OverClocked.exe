@@ -591,7 +591,8 @@ $('#quickadd').onclick=()=>incidentForm();
 $('#clock').textContent=new Date().toLocaleTimeString();
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString(),1000);
 load();syncStatuses();render();startCloud();
-\n// POCKET·UI theme controls — visual only; SafeRoute data and workflows remain unchanged
+
+// POCKET·UI theme controls — visual only; SafeRoute data and workflows remain unchanged
 const pocketPalette=document.getElementById('pocketPalette');
 pocketPalette?.addEventListener('change',e=>{document.body.dataset.palette=e.target.value;});
 document.getElementById('lcdToggle')?.addEventListener('click',e=>{const on=document.body.classList.toggle('lcd-on');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.classList.toggle('active',on);});
