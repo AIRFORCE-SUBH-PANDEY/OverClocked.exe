@@ -174,7 +174,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </div><div id="modalroot"></div><div id="toastroot"></div>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(localStorage.getItem('saferoute.sidebar.collapsed')==='1')document.querySelector('.shell').classList.add('sidebar-collapsed');
+const storage=(()=>{try{return window.localStorage}catch(e){return null}})();
+if(storage?.getItem('saferoute.sidebar.collapsed')==='1')document.querySelector('.shell').classList.add('sidebar-collapsed');
 const KEY='saferoute.overclocked.v1', SEVERITIES=['Low','Medium','High','Critical'];
 let db={incidents:[],teams:[],assignments:[]},page='Overview',query='',filter='All';
 function normId(v){return String(v??'').trim().toUpperCase()}
@@ -182,8 +183,8 @@ function dedupeById(rows,key){const map=new Map();let removed=0;(Array.isArray(r
 function incidentFingerprint(x){return [x.type,x.location,x.date,x.time,x.description].map(v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ')).join('|')}
 function dedupeExactIncidents(rows){const map=new Map();let removed=0;for(const row of rows){const fp=incidentFingerprint(row),old=map.get(fp);if(old){removed++;map.set(fp,{...old,...Object.fromEntries(Object.entries(row).filter(([k,v])=>v!==''&&v!==null&&v!==undefined)),id:old.id})}else map.set(fp,row)}return {rows:[...map.values()],removed}}
 function normalizeDatabase(raw){const byId=dedupeById(raw?.incidents,'id'),byContent=dedupeExactIncidents(byId.rows),teams=dedupeById(raw?.teams,'id'),assignments=dedupeById(raw?.assignments,'id');db={incidents:byContent.rows,teams:teams.rows,assignments:assignments.rows};return byId.removed+byContent.removed+teams.removed+assignments.removed}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){console.error('SafeRoute local save failed',e);toast('Save failed: browser storage is unavailable or full');return false}}
-function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&typeof raw==='object'){const removed=normalizeDatabase(raw);if(removed){persist();setTimeout(()=>toast(removed+' duplicate record(s) merged by ID'),0)}}}catch(e){console.error('SafeRoute data load failed',e);toast('Stored data could not be read. Export or recover your backup before resetting.')}}
+function persist(){try{if(!storage){console.warn('SafeRoute storage unavailable; changes remain in this session');return false}storage.setItem(KEY,JSON.stringify(db));return true}catch(e){console.error('SafeRoute local save failed',e);toast('Save failed: browser storage is unavailable or full');return false}}
+function load(){try{const raw=JSON.parse(storage?.getItem(KEY)||'null');if(raw&&typeof raw==='object'){const removed=normalizeDatabase(raw);if(removed){persist();setTimeout(()=>toast(removed+' duplicate record(s) merged by ID'),0)}}}catch(e){console.error('SafeRoute data load failed',e);toast('Stored data could not be read. Export or recover your backup before resetting.')}}
 function id(prefix,arr,key){let n=arr.reduce((m,x)=>{const v=String(x[key]||'');const k=Number(v.replace(prefix,''));return v.startsWith(prefix)&&Number.isFinite(k)?Math.max(m,k):m},0)+1;return prefix+String(n).padStart(3,'0')}
 function stamp(){return new Date().toISOString()}
 function dateInput(d=new Date()){return d.toISOString().slice(0,10)}
@@ -277,7 +278,7 @@ const imp=$('#importfile');if(imp)imp.onchange=async()=>{if(!imp.files[0])return
 const reset=$('#reset');if(reset)reset.onclick=()=>{if(confirm('Delete all SafeRoute records stored in this browser? Export CSV backups first.')){db={incidents:[],teams:[],assignments:[]};persist();render();toast('Local data reset')}};
 }
 $('#nav').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
-$('#sidebarToggle').onclick=()=>{const shell=document.querySelector('.shell');shell.classList.toggle('sidebar-collapsed');const collapsed=shell.classList.contains('sidebar-collapsed');localStorage.setItem('saferoute.sidebar.collapsed',collapsed?'1':'0');$('#sidebarToggle').setAttribute('aria-expanded',String(!collapsed))};
+$('#sidebarToggle').onclick=()=>{const shell=document.querySelector('.shell');shell.classList.toggle('sidebar-collapsed');const collapsed=shell.classList.contains('sidebar-collapsed');storage?.setItem('saferoute.sidebar.collapsed',collapsed?'1':'0');$('#sidebarToggle').setAttribute('aria-expanded',String(!collapsed))};
 $('#quickadd').onclick=()=>incidentForm();
 $('#clock').textContent=new Date().toLocaleTimeString();
 setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString(),1000);
