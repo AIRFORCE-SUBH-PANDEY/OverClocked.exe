@@ -156,6 +156,7 @@ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const PAL={k:'#111',w:'#fff',g:'#c3c7cb',d:'#808489',b:'#1d4fb8',c:'#6fd0e8',y:'#f5cf3d',r:'#d1352b',n:'#1f8a4c',l:'#46e06a',o:'#e8842c',t:'#2b7a78'};
 function pix(rows){let r='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(PAL[c])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`}));return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 const I={
+safe:pix(['................','.....kkkkk......','....krrrrrk.....','...krrkkkrrk....','..krrkrrr krrk...','..krrkrrrrrk.....','...krrkkkkk......','....krrrrrk......','.....krrrk.......','......krk........','.....krrrk.......','....krrrrrk......','...krr...rrk.....','..kkk.....kkk....','................','................']),
 search:pix(['................','....kkkkkk......','...kwwwwwwk.....','..kwwbbbbwwk....','..kwbbwwbbwk....','..kwbwwwwbwk....','..kwbwwwwbwk....','..kwbbwwbbwk....','..kwwbbbbwkk....','...kwwwwwwkkk...','....kkkkkk.kbk..','............kbk.','.............kk.','................','................','................']),
 rail:pix(['................','..kkkkkkkkkk....','..krrrrrrrrk....','..krrrrrrrrk....','..kkkkkkkkkk....','..kwwwwwwwwk....','..kwwbwwbwwk....','..kkkkkkkkkk....','...k..kk..k.....','..kk..kk..kk....','..kk..kk..kk....','..kkkkkkkkkk....','..k..k..k..k....','..k..k..k..k....','..kkkk..kkkk....','................']),
 over:pix(['................','.kkkkkkkkkkkk...','.kwwwwwwwwwwk...','.kwbbbbbwwwwk...','.kwwwwwwwwwwk...','.kwddddddddwk...','.kwwwwwwwwwwk...','.kwddddddwwwk...','.kwwwwwwwwwwk...','.kwddddddkkkkk..','.kwwwwwwkyyyyyk.','.kwwwwwwkykkyyk.','.kwwwwwwkyyyyyk.','.kkkkkkkkkkkkkk.','................','................']),
@@ -353,6 +354,9 @@ build(b,status){
  b.onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.c)setLook(x.dataset.c,null);else if(x.dataset.t)setLook(null,x.dataset.t);if(x.dataset.c||x.dataset.t)status('Settings applied')};status('Display settings · wallpaper and colors apply immediately')
 }},
 
+saferoute:{title:'SafeRoute Emergency Ops',icon:'safe',pos:[55,18,1120,720],
+menu:(w,id)=>({File:fileMenu(id),Help:[['About SafeRoute',()=>status('SafeRoute Emergency Operations','CSV-first incident and response management')],...helpMenu]}),
+build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document.createElement('iframe');f.src='saferoute.html?v=1';f.title='SafeRoute Emergency Operations';f.style.cssText='width:100%;height:100%;border:0;display:block;background:#080d16;user-select:text';b.append(f);status('SafeRoute Emergency Operations','Local CSV-first response console')}},
 about:{title:'About Tidewater 96',icon:'logo',pos:[220,110,320,260],
 build(b,status){b.innerHTML=`<div class="row" style="flex-wrap:nowrap"><span style="width:48px;flex:none">${I.logo}</span><div><b>Tidewater 96</b><br>Version 4.0 (sample build)</div></div><div>Drag title bars to move windows. Drag the bottom-right corner to resize. Double-click a title bar to maximize. Right-click the desktop for more.</div><div>All sales figures and customers are made up.</div><button style="align-self:center;min-width:80px">OK</button>`;$('button',b).onclick=()=>close('about');status('640K ought to be plenty')}}
 };
@@ -362,7 +366,7 @@ const WALL={Teal:'#2b7a78',Plum:'#5d3b6e',Navy:'#1d3461',Slate:'#4a5560',Moss:'#
 function setLook(c,t){const s=document.documentElement.style;c=c||store.get('wall',WALL.Teal);t=t||store.get('title','Harbor');if(!TITLE[t])t='Harbor';store.set('wall',c);store.set('title',t);s.setProperty('--desk',c);s.setProperty('--t1',TITLE[t][0]);s.setProperty('--t2',TITLE[t][1]);s.setProperty('--sel',TITLE[t][0])}
 
 /* desktop, start menu, tray */
-const LIST=['google','finder','railways','over','chart','orders','tasks','note','mon','cal','disp'];
+const LIST=['google','finder','railways','saferoute','over','chart','orders','tasks','note','mon','cal','disp'];
 for(const id of LIST){const b=el(`<button class="ico">${I[APPS[id].icon]}<span>${APPS[id].title}</span></button>`);let type='mouse';
 b.onpointerdown=e=>{type=e.pointerType};b.onclick=e=>{$$('.ico').forEach(x=>x.classList.toggle('sel',x===b));if(type!=='mouse'||e.detail===0)open(id)};b.ondblclick=()=>open(id);b.title='Double-click to open '+APPS[id].title;$('#icons').append(b)}
 function cascade(){Object.keys(wins).forEach((id,i)=>{const w=wins[id];if(w.prev)toggleMax(id);Object.assign(w.el.style,{left:90+i*26+'px',top:8+i*26+'px'});toFront(id)})}
