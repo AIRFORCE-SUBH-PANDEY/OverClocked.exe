@@ -117,16 +117,58 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
 @media(max-width:390px){.stats{grid-template-columns:1fr}}
 
+
+/* TOP BAR + ICON ALIGNMENT REFINEMENT */
+.side{min-height:76px;position:sticky;top:0;z-index:50;padding-top:12px;padding-bottom:12px}
+.brand{gap:12px;align-items:center}
+.brandmark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;font-family:Arial,sans-serif;font-size:0}
+.brandmark svg{display:block;width:21px;height:21px}
+#nav.nav{align-items:center;gap:clamp(12px,1.7vw,22px)}
+#nav.nav button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;line-height:1.2;padding:7px 0 8px}
+#nav.nav button .ico{display:inline-grid;place-items:center;flex:0 0 17px;width:17px;height:17px;font-family:Arial,sans-serif;font-size:0;line-height:1;color:var(--accent);vertical-align:middle}
+#nav.nav button .ico svg{display:block;width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.top{min-height:100px;align-items:center;gap:20px}
+.headingleft{display:flex;align-items:center;min-width:0;gap:15px}
+.headingleft>div:last-child{min-width:0}
+.top h1{margin:2px 0 3px}
+.topright{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;gap:10px}
+.clock{display:flex;align-items:center;justify-content:center;min-width:104px;min-height:38px;padding:7px 11px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#quickadd{min-height:40px;white-space:nowrap}
+.menu-toggle{display:grid;place-content:center;gap:4px;flex:0 0 38px;width:38px;height:38px;min-width:38px;padding:0;border-radius:0}
+.menu-toggle span{display:block;width:16px;height:1.5px;margin:0 auto;border-radius:2px}
+@media(max-width:900px){
+ .side{position:relative;min-height:0;gap:12px}
+ #nav.nav{gap:clamp(14px,3vw,22px)}
+ .top{min-height:0}
+}
+@media(max-width:620px){
+ .side{position:relative}
+ .brandmark{flex-basis:35px;width:35px;height:35px}
+ .top{gap:12px}
+ .headingleft{width:100%;gap:11px}
+ .topright{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+ .clock{min-width:0;flex:1}
+ #quickadd{flex:0 0 auto}
+ .menu-toggle{flex-basis:36px;width:36px;height:36px;min-width:36px}
+}
+@media(max-width:390px){
+ .brand strong{font-size:21px}
+ #nav.nav{gap:14px}
+ #nav.nav button{font-size:14px}
+ .topright{align-items:stretch}
+ #quickadd{padding:8px 10px;font-size:14px}
+}
+
 </style></head><body>
 <div class="shell">
-<aside class="side"><div class="brand"><div class="brandmark">✚</div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
+<aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
 <div class="navlabel">COMMAND MENU</div><nav id="nav" class="nav">
-<button class="active" data-page="Overview"><span class="ico">⌂</span>Overview</button>
-<button data-page="Incidents"><span class="ico">◉</span>Incidents</button>
-<button data-page="Response Teams"><span class="ico">⬡</span>Response Teams</button>
-<button data-page="Dispatch"><span class="ico">➤</span>Dispatch Centre</button>
-<button data-page="Analytics"><span class="ico">▥</span>Analytics</button>
-<button data-page="Reports & Data"><span class="ico">▤</span>Reports & Data</button>
+<button class="active" data-page="Overview"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span>Overview</button>
+<button data-page="Incidents"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/></svg></span>Incidents</button>
+<button data-page="Response Teams"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="M8 12h8M12 8v8"/></svg></span>Response Teams</button>
+<button data-page="Dispatch"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.5-7-7-3.5z"/><path d="M21 3 10 14"/></svg></span>Dispatch Centre</button>
+<button data-page="Analytics"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg></span>Analytics</button>
+<button data-page="Reports & Data"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></span>Reports & Data</button>
 </nav><div class="sidefoot"><span class="live"></span>LOCAL SYSTEM ACTIVE<br>CSV-FIRST RECORD MANAGEMENT<br><span style="color:#50657d">OVERclocked.exe · SAFE ROUTE MODULE</span></div></aside>
 <main class="main"><header class="top"><div class="headingleft"><button class="menu-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar"><span></span><span></span><span></span></button><div><div class="eyebrow">SAFE ROUTE / CONTROL SYSTEM</div><h1 id="pagetitle">Operations Overview</h1><p id="pagesub">Emergency response status at a glance.</p></div></div><div class="topright"><div class="clock" id="clock"></div><button class="primary" id="quickadd">＋ New Incident</button></div></header><div class="content" id="view"></div></main>
 </div><div id="modalroot"></div><div id="toastroot"></div>
