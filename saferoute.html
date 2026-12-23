@@ -480,6 +480,52 @@ td{line-height:1.75;padding:13px 11px;font-size:12px}
 }
 
 
+/* GLOBAL FONT LEGIBILITY PASS — slightly larger, same retro styling */
+body{font-size:15px;line-height:1.7}
+p{font-size:14px}
+small,.muted,.hint,.subtle{font-size:12px}
+label{font-size:11px}
+input,select,textarea{font-size:14px;min-height:42px}
+button{font-size:12px}
+#nav.nav button{font-size:11px}
+.brand strong{font-size:12px}
+.brand small{font-size:10px}
+.eyebrow{font-size:10px}
+.top h1{font-size:14px}
+.top p{font-size:13px}
+.clock{font-size:11px}
+.hero h2{font-size:clamp(15px,1.9vw,20px)}
+.hero p{font-size:14px}
+.stat .label{font-size:11px}
+.stat strong{font-size:19px}
+.stat small{font-size:13px}
+.panelhead h3{font-size:12px}
+.panelhead p{font-size:13px}
+th{font-size:10px}
+td{font-size:14px}
+td b,td strong{font-size:12px}
+.pill{font-size:10px}
+.modal h2{font-size:15px}
+.toast{font-size:12px}
+.sr-map-note{font-size:12px}
+.sr-gps-pill{font-size:11px}
+@media(max-width:620px){
+ body{font-size:14px}
+ #nav.nav button{font-size:10px}
+ .brand strong{font-size:10px}
+ .brand small{font-size:9px}
+ .top h1{font-size:12px}
+ .top p{font-size:13px}
+ .hero h2{font-size:14px}
+ .hero p{font-size:14px}
+ .stat .label{font-size:10px}
+ .stat strong{font-size:16px}
+ .panelhead h3{font-size:11px}
+ th{font-size:9px}
+ td{font-size:13px}
+ .modal h2{font-size:14px}
+}
+
 /* LCD MATRIX EFFECT — visible CRT scanlines */
 .lcd-overlay{background-image:repeating-linear-gradient(to bottom,rgba(20,35,40,.13) 0,rgba(20,35,40,.13) 1px,transparent 1px,transparent 3px),repeating-linear-gradient(to right,rgba(20,35,40,.055) 0,rgba(20,35,40,.055) 1px,transparent 1px,transparent 3px);background-size:100% 3px,3px 100%;opacity:.58}
 .pocket-tools button#lcdToggle.active{background:#356f91;color:#fff;box-shadow:inset 2px 2px 0 #202b32,0 0 0 2px #8bb8ca}
