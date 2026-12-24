@@ -535,7 +535,157 @@ td b,td strong{font-size:12px}
 /* LCD MATRIX EFFECT — visible CRT scanlines */
 .lcd-overlay{background-image:repeating-linear-gradient(to bottom,rgba(20,35,40,.13) 0,rgba(20,35,40,.13) 1px,transparent 1px,transparent 3px),repeating-linear-gradient(to right,rgba(20,35,40,.055) 0,rgba(20,35,40,.055) 1px,transparent 1px,transparent 3px);background-size:100% 3px,3px 100%;opacity:.58}
 .pocket-tools button#lcdToggle.active{background:#356f91;color:#fff;box-shadow:inset 2px 2px 0 #202b32,0 0 0 2px #8bb8ca}
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><style>.sr-map{height:390px;width:100%;border:2px solid #202b32;z-index:1}.sr-map-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sr-map-note{font-size:11px;color:var(--muted);margin-top:8px}.sr-gps-pill{display:inline-block;padding:4px 7px;border:1px solid #397d59;background:#e0eee3;color:#285f40;font-size:10px}.leaflet-container{font-family:'IBM Plex Mono','Courier New',monospace}.sr-map-panel{margin:14px 0}@media(max-width:620px){.sr-map{height:330px}}</style></head><body data-palette="daybreak">
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><style>.sr-map{height:390px;width:100%;border:2px solid #202b32;z-index:1}.sr-map-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sr-map-note{font-size:11px;color:var(--muted);margin-top:8px}.sr-gps-pill{display:inline-block;padding:4px 7px;border:1px solid #397d59;background:#e0eee3;color:#285f40;font-size:10px}.leaflet-container{font-family:'IBM Plex Mono','Courier New',monospace}.sr-map-panel{margin:14px 0}@media(max-width:620px){.sr-map{height:330px}}
+
+/* =========================================================
+   SAFEROUTE EMERGENCY OPS — Midnight Glass visual skin
+   Visual-only overrides: preserves existing layout and logic.
+   ========================================================= */
+:root{
+ --bg:#07111f;--surface:#101e30;--panel:#112238;--panel2:#172b42;
+ --ink:#edf7ff;--text:#e6f2fb;--muted:#9bb0c4;--line:#29445d;
+ --accent:#48d9e8;--accent-soft:#123b4b;--warn:#ffbd69;
+ --red:#ff647c;--amber:#ffc36b;--cyan:#62e5f2;--green:#66e0ad;
+ --blue:#70bfff;--shadow:0 12px 34px #0008;
+ color-scheme:dark;
+}
+html,body{background:#07111f!important;color:#e6f2fb!important}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(35,133,174,.23),transparent 38%),
+  radial-gradient(ellipse at 88% 18%,rgba(28,92,145,.22),transparent 34%),
+  linear-gradient(145deg,#07111f 0%,#0a192b 48%,#081321 100%)!important;
+ color:#e6f2fb!important;
+}
+.shell{background:transparent!important}
+.side{
+ background:linear-gradient(110deg,rgba(13,31,50,.97),rgba(18,43,66,.96) 55%,rgba(10,27,45,.98))!important;
+ border-bottom:1px solid #31536d!important;
+ box-shadow:0 8px 28px #0007,inset 0 1px #8befff20!important;
+ backdrop-filter:blur(16px);
+}
+.brand strong,.top h1,.panelhead h3,.stat strong{color:#f1f9ff!important}
+.brand small,.top p,.panelhead p,.stat .label,.stat small{color:#a8bed0!important}
+.brandmark{
+ background:linear-gradient(145deg,#163d56,#0d253b)!important;
+ color:#6ceafa!important;border:1px solid #4b9db4!important;
+ box-shadow:0 0 18px #39d9ed30,inset 0 1px #ffffff26!important;
+}
+#nav.nav button{
+ color:#c5d9e8!important;background:linear-gradient(180deg,#172d43,#102238)!important;
+ border:1px solid #34536b!important;border-radius:7px!important;
+ box-shadow:0 3px 10px #0005,inset 0 1px #ffffff17!important;
+}
+#nav.nav button:hover{
+ color:#fff!important;background:linear-gradient(180deg,#21465e,#16354d)!important;
+ border-color:#55cfe0!important;box-shadow:0 0 16px #39d9ed35!important;
+}
+#nav.nav button.active{
+ color:#061723!important;background:linear-gradient(135deg,#8af4f2,#36bfd7)!important;
+ border-color:#9cfaff!important;box-shadow:0 0 18px #39d9ed55,inset 0 1px #fff9!important;
+}
+#nav.nav button.active .ico{color:#06202c!important}
+.top{
+ background:linear-gradient(105deg,rgba(14,34,54,.96),rgba(17,43,65,.9))!important;
+ border-bottom:1px solid #31536d!important;
+ box-shadow:0 8px 22px #0003,inset 0 1px #ffffff12!important;
+}
+.eyebrow,.hero .eyebrow{color:#67e4f0!important}
+.clock,.cloud-status{
+ background:linear-gradient(145deg,#142c43,#0c1d30)!important;
+ color:#c8e5f3!important;border:1px solid #345a74!important;
+ box-shadow:inset 0 1px #ffffff18,0 4px 12px #0004!important;
+}
+.cloud-status.online{color:#7ff0bd!important;border-color:#347d68!important;background:#10352f!important}
+.cloud-status.error{color:#ff9aa8!important;border-color:#9b4b5c!important;background:#401d2a!important}
+.content{background:transparent!important}
+.hero{
+ background:
+  radial-gradient(circle at 82% 18%,#2b9eb544,transparent 34%),
+  linear-gradient(125deg,#123b58 0%,#102b47 48%,#172b4b 100%)!important;
+ color:#f2fbff!important;border:1px solid #3e809b!important;
+ border-radius:12px!important;box-shadow:0 14px 32px #0006,inset 0 1px #ffffff27,0 0 24px #26c8e51a!important;
+}
+.hero h2{color:#f4fcff!important;text-shadow:0 2px 14px #57dff044}
+.hero p{color:#c5dce9!important}
+.heroart{color:#78eaf1!important;filter:drop-shadow(0 0 12px #39d9ed55)!important}
+.stat,.panel{
+ background:linear-gradient(155deg,rgba(23,45,67,.98),rgba(13,29,47,.98))!important;
+ color:#eaf6ff!important;border:1px solid #31516b!important;
+ border-radius:10px!important;
+ box-shadow:0 10px 26px #0005,inset 0 1px #ffffff18!important;
+}
+.stat{position:relative;overflow:hidden}
+.stat:before,.panel:before{pointer-events:none}
+.stat:after{display:block!important;content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#5de5f0aa,transparent);opacity:.75}
+.stat.red strong{color:#ff8192!important}.stat.amber strong{color:#ffd080!important}
+.stat.green strong{color:#7cebb9!important}.stat.blue strong{color:#83caff!important}
+.panelhead{border-bottom:1px solid #34516a!important}
+.panelhead h3{color:#eaf7ff!important}
+.panelhead p{color:#a8bfd1!important}
+button{
+ color:#eafaff!important;
+ background:linear-gradient(180deg,#1c4861,#12344d)!important;
+ border:1px solid #4a91aa!important;border-radius:7px!important;
+ box-shadow:0 4px 12px #0005,inset 0 1px #ffffff25!important;
+}
+button:hover{
+ color:#fff!important;background:linear-gradient(180deg,#28647c,#17455f)!important;
+ border-color:#70e8f0!important;box-shadow:0 0 16px #3dd8e855,inset 0 1px #ffffff35!important;
+}
+button.primary{
+ color:#06202b!important;background:linear-gradient(135deg,#8af4ed,#35bfd5)!important;
+ border-color:#a1fbfa!important;box-shadow:0 5px 16px #20bfd344,inset 0 1px #fff!important;
+}
+button.primary:hover{background:linear-gradient(135deg,#b0fff6,#4bd4e5)!important}
+button.ghost{background:linear-gradient(180deg,#172e44,#102237)!important;color:#d9edf8!important;border-color:#38566f!important}
+input,select,textarea{
+ background:linear-gradient(145deg,#0a1a2b,#10243a)!important;color:#edf8ff!important;
+ border:1px solid #3a5c75!important;border-radius:6px!important;
+ box-shadow:inset 0 2px 7px #0005,0 1px #ffffff0d!important;
+}
+input::placeholder,textarea::placeholder{color:#829bb0!important;opacity:1}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #48d9e877!important;outline-offset:2px!important;
+ border-color:#65e5ef!important;box-shadow:0 0 0 4px #39d9ed1c,inset 0 2px 7px #0005!important;
+}
+label{color:#c1d7e6!important}
+.tablewrap{background:#0c1d2e!important;border:1px solid #35536c!important;border-radius:8px!important;box-shadow:0 8px 20px #0004!important}
+table{background:#0c1d2e!important;color:#e8f4fc!important}
+th{background:linear-gradient(180deg,#1c3a54,#142c43)!important;color:#bfe9f1!important;border-bottom:1px solid #3b6078!important}
+td{background:#102238!important;color:#dcebf5!important;border-top:1px solid #29445d!important}
+tr:nth-child(even) td{background:#13283e!important}
+tr:hover td{background:#1a3b54!important}
+.pill{border-radius:999px!important;font-weight:700}
+.pill.critical,.pill.unavailable{background:#4a1d2c!important;color:#ff9baa!important;border-color:#a64d64!important}
+.pill.high{background:#49351b!important;color:#ffd18a!important;border-color:#98713a!important}
+.pill.medium{background:#153b50!important;color:#8de5f2!important;border-color:#347b91!important}
+.pill.low,.pill.available,.pill.resolved{background:#123c35!important;color:#83edbd!important;border-color:#347c68!important}
+.pill.assigned{background:#1c3556!important;color:#a9caff!important;border-color:#496f9f!important}
+.pill.responding{background:#49351b!important;color:#ffd18a!important;border-color:#98713a!important}
+.empty{color:#9db4c8!important}.empty b{color:#f1f8ff!important}
+.modalback{background:#020914c9!important;backdrop-filter:blur(8px)}
+.modal{
+ background:linear-gradient(150deg,#172e45,#0c1d30)!important;color:#eaf6ff!important;
+ border:1px solid #4a718a!important;border-radius:12px!important;
+ box-shadow:0 24px 70px #000b,inset 0 1px #ffffff22!important;
+}
+.modal h2{color:#f1fbff!important}
+.drop{background:#10283d!important;color:#b9d0e0!important;border:1px dashed #4c829a!important}
+.toast{background:linear-gradient(145deg,#123b38,#0b2929)!important;color:#a5f3d0!important;border:1px solid #3c9b7c!important;box-shadow:0 10px 30px #0008!important}
+.chart{background:#0c1d2e!important;border-color:#34536c!important}
+.chartcol span,.chartcol b{color:#afc4d5!important}
+.mapframe,.mapplaceholder{border-color:#3b5e77!important}
+.mapplaceholder{background:#10243a!important;color:#b4c9d9!important}
+.sr-map{border:1px solid #3b6078!important;border-radius:8px!important;box-shadow:0 8px 22px #0005!important}
+.sr-map-note{color:#9eb7ca!important}
+.sr-gps-pill{background:#123c35!important;color:#83edbd!important;border-color:#347c68!important}
+button:focus-visible{outline:2px solid #71eaf2!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:no-preference){
+ .panel,.stat,button{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+}
+
+</style></head><body data-palette="daybreak">
 <div class="shell">
 <aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
 <div class="navlabel">COMMAND MENU</div><nav id="nav" class="nav">
