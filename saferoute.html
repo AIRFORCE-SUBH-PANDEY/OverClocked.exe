@@ -1497,6 +1497,50 @@ body.ops-command-mode #view{
  .ops-command .ops-map-status{bottom:192px!important;max-width:60%!important}
  .ops-command .ops-map-layers{top:58px!important;right:7px!important;width:124px!important;max-height:30%!important}
 }
+
+/* DEFINITIVE WINDOWED ECC HEADER FIX — appended after all legacy rules. */
+@media (min-width:761px){
+ .ops-command{height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+ .ops-command>.ops-header{
+  display:grid!important;
+  grid-template-columns:minmax(250px,1.35fr) minmax(175px,.95fr) minmax(330px,1.8fr) repeat(3,minmax(72px,.42fr)) minmax(185px,1fr) minmax(100px,.58fr)!important;
+  grid-template-rows:68px!important;
+  grid-template-areas:"brand persona modes active critical opmetric load live"!important;
+  align-items:center!important;align-content:center!important;
+  gap:7px!important;padding:6px 12px!important;
+  height:84px!important;min-height:84px!important;max-height:84px!important;
+  flex:0 0 84px!important;overflow:hidden!important;box-sizing:border-box!important;
+ }
+ .ops-command>.ops-header>*{position:relative!important;min-width:0!important;max-width:100%!important;margin:0!important}
+ .ops-command>.ops-header>.ops-brand{grid-area:brand!important;display:block!important}
+ .ops-command>.ops-header>.ops-brand h1{font-size:clamp(15px,1.1vw,20px)!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .ops-command>.ops-header>.ops-persona{grid-area:persona!important;display:grid!important}
+ .ops-command>.ops-header>.ops-persona select{width:100%!important;min-width:0!important;min-height:40px!important}
+ .ops-command>.ops-header>.ops-modes{grid-area:modes!important;display:flex!important;flex-flow:row nowrap!important;gap:4px!important;min-width:0!important;overflow:hidden!important}
+ .ops-command>.ops-header>.ops-modes button{flex:1 1 0!important;min-width:0!important;padding:8px 3px!important;font-size:clamp(9px,.7vw,12px)!important;white-space:nowrap!important}
+ .ops-command>.ops-header>.ops-metric:nth-of-type(4){grid-area:active!important}
+ .ops-command>.ops-header>.ops-metric:nth-of-type(5){grid-area:critical!important}
+ .ops-command>.ops-header>.ops-metric:nth-of-type(6){grid-area:opmetric!important}
+ .ops-command>.ops-header>.ops-metric{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;height:58px!important;padding:3px!important}
+ .ops-command>.ops-header>.ops-load{grid-area:load!important;display:block!important;width:auto!important;min-width:0!important;max-width:none!important;height:60px!important;padding:5px 7px!important;box-sizing:border-box!important}
+ .ops-command>.ops-header>.ops-load>small{font-size:8px!important;white-space:normal!important;line-height:1.15!important}
+ .ops-command>.ops-header>.ops-live{grid-area:live!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;gap:4px!important;white-space:nowrap!important;font-size:9px!important}
+ .ops-command>.ops-demo{flex:0 0 auto!important;min-height:0!important}
+ .ops-command>.ops-workspace{display:grid!important;grid-template-columns:minmax(200px,22%) minmax(0,1fr) minmax(205px,22%)!important;flex:1 1 0!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+ .ops-command>.ops-workspace>.ops-queue,.ops-command>.ops-workspace>.ops-details{display:flex!important;min-width:0!important;min-height:0!important;overflow:auto!important}
+ .ops-command .ops-map-area{position:relative!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
+}
+@media (min-width:761px) and (max-width:1250px){
+ .ops-command>.ops-header{
+  grid-template-columns:minmax(180px,1.1fr) minmax(130px,.8fr) minmax(260px,1.7fr) repeat(3,minmax(58px,.42fr))!important;
+  grid-template-rows:52px 34px!important;
+  grid-template-areas:"brand persona modes active critical opmetric" "load load load live live live"!important;
+  height:100px!important;min-height:100px!important;max-height:100px!important;flex-basis:100px!important;
+ }
+ .ops-command>.ops-workspace{grid-template-columns:minmax(185px,27%) minmax(0,1fr)!important}
+ .ops-command>.ops-workspace>.ops-details{display:none!important}
+}
+
 </style></head><body data-palette="daybreak">
 <div class="shell">
 <aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
