@@ -716,6 +716,12 @@ body.ops-command-mode .pill.critical{background:#431d2c!important;color:#ff9aaa!
 @media(max-width:1100px){.ops-header{gap:6px}.ops-brand{min-width:185px}.ops-brand h1{font-size:17px}.ops-load{width:135px}.ops-metric{min-width:60px;padding:6px}.ops-workspace{grid-template-columns:minmax(220px,24%) minmax(290px,1fr) minmax(225px,24%)}}
 @media(max-width:760px){.ops-header{height:auto;min-height:70px;flex-wrap:wrap}.ops-brand{min-width:0;flex:1}.ops-persona,.ops-modes,.ops-load{display:none}.ops-workspace{grid-template-columns:200px minmax(290px,1fr)}.ops-details{display:none}.ops-demo-line .ops-phase{display:none}.ops-map-layers{width:130px}.ops-map-bottom{flex-wrap:wrap}}
 
+
+/* Dark tactical cartography treatment to match the ECC reference */
+body.ops-command-mode .ops-map .leaflet-tile-pane{filter:brightness(.58) saturate(.68) contrast(1.12) hue-rotate(5deg)}
+body.ops-command-mode .ops-map-area:after{content:"";position:absolute;z-index:350;inset:0;pointer-events:none;background:radial-gradient(ellipse at 48% 67%,rgba(198,82,38,.38) 0%,rgba(160,65,37,.22) 34%,transparent 62%),linear-gradient(180deg,rgba(5,13,24,.15),transparent 35%,rgba(7,15,26,.12))}
+body.ops-command-mode .ops-map .leaflet-marker-pane,body.ops-command-mode .ops-map .leaflet-popup-pane,body.ops-command-mode .ops-map .leaflet-control-container{filter:none}
+body.ops-command-mode .ops-map .leaflet-control-zoom a{background:#071322!important;color:#e7f5ff!important;border-color:#2c455e!important}
 </style></head><body data-palette="daybreak">
 <div class="shell">
 <aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
