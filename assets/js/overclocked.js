@@ -222,7 +222,7 @@ build(b,status){
 
 saferoute:{title:'SafeRoute Emergency Ops',icon:'safe',pos:[55,18,1120,720],
 menu:(w,id)=>({File:fileMenu(id),Help:[['About SafeRoute',()=>status('SafeRoute Emergency Operations','CSV-first incident and response management')],...helpMenu]}),
-build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document.createElement('iframe');f.src='saferoute.html?v=23';f.title='SafeRoute Emergency Operations';f.style.cssText='width:100%;height:100%;border:0;display:block;background:#080d16;user-select:text';b.append(f);status('SafeRoute Emergency Operations','Local CSV-first response console')}},
+build(b,status,w){b.style.padding='0';b.style.overflow='hidden';const f=document.createElement('iframe');f.src='saferoute.html?v=24';f.title='SafeRoute Emergency Operations';f.style.cssText='width:100%;height:100%;border:0;display:block;background:#080d16;user-select:text';b.append(f);status('SafeRoute Emergency Operations','Local CSV-first response console')}},
 about:{title:'About Tidewater 96',icon:'logo',pos:[220,110,320,260],
 build(b,status){b.innerHTML=`<div class="row" style="flex-wrap:nowrap"><span style="width:48px;flex:none">${I.logo}</span><div><b>Tidewater 96</b><br>Version 4.0 (sample build)</div></div><div>Drag title bars to move windows. Drag the bottom-right corner to resize. Double-click a title bar to maximize. Right-click the desktop for more.</div><div>All sales figures and customers are made up.</div><button style="align-self:center;min-width:80px">OK</button>`;$('button',b).onclick=()=>close('about');status('640K ought to be plenty')}}
 };
