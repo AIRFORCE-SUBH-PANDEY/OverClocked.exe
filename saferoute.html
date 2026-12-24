@@ -999,6 +999,121 @@ body.ops-command-mode .ops-map-layers{max-height:calc(100% - 175px)!important;ov
  body.ops-command-mode .ops-map-status{bottom:120px!important}
  body.ops-command-mode .ops-map-layers{top:52px!important;right:7px!important;width:125px!important;max-height:calc(100% - 180px)!important;padding:7px!important}
 }
+
+
+/* ECC LAYOUT REPAIR v3 — compact command header, full-height map workspace */
+body.ops-command-mode .ops-command{
+  display:flex!important;flex-direction:column!important;
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+}
+body.ops-command-mode .ops-header{
+  display:grid!important;
+  grid-template-columns:minmax(235px,1.25fr) 190px minmax(390px,1.8fr) repeat(3,minmax(82px,.48fr)) minmax(205px,1fr) 118px!important;
+  grid-template-rows:74px!important;
+  align-items:center!important;align-content:center!important;
+  gap:8px!important;padding:8px 12px!important;
+  height:90px!important;min-height:90px!important;max-height:90px!important;
+  flex:0 0 90px!important;overflow:hidden!important;
+}
+body.ops-command-mode .ops-brand{min-width:0!important;width:auto!important;margin:0!important;grid-column:auto!important}
+body.ops-command-mode .ops-brand h1{font-size:clamp(16px,1.05vw,21px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body.ops-command-mode .ops-persona{width:auto!important;min-width:0!important;display:grid!important}
+body.ops-command-mode .ops-persona select{width:100%!important;min-height:42px!important}
+body.ops-command-mode .ops-modes{min-width:0!important;width:100%!important;display:flex!important;justify-content:space-between!important;gap:2px!important;flex-wrap:nowrap!important}
+body.ops-command-mode .ops-modes button{flex:1 1 0!important;min-width:0!important;padding:8px 5px!important;font-size:clamp(9px,.65vw,12px)!important}
+body.ops-command-mode .ops-metric{width:auto!important;min-width:0!important;height:56px!important;padding:5px!important}
+body.ops-command-mode .ops-load{width:auto!important;min-width:0!important;max-width:none!important;padding:8px!important}
+body.ops-command-mode .ops-load>small{white-space:normal!important;font-size:8px!important}
+body.ops-command-mode .ops-live{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;white-space:nowrap!important}
+body.ops-command-mode .ops-demo{
+  padding:7px 12px!important;flex:0 0 auto!important;
+}
+body.ops-command-mode .ops-demo-line{min-height:24px!important;flex-wrap:nowrap!important;gap:10px!important}
+body.ops-command-mode .ops-demo-actions{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:6px!important}
+body.ops-command-mode .ops-demo-actions button{min-height:36px!important;padding:6px 11px!important;font-size:10px!important}
+body.ops-command-mode .ops-workspace{
+  flex:1 1 0!important;min-height:0!important;min-width:0!important;overflow:hidden!important;
+  grid-template-columns:minmax(235px,19%) minmax(0,1fr) minmax(255px,21%)!important;
+}
+body.ops-command-mode .ops-map-area{
+  position:relative!important;display:block!important;min-width:0!important;min-height:0!important;
+  height:100%!important;overflow:hidden!important;
+}
+body.ops-command-mode .ops-map{
+  position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:88px!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+}
+body.ops-command-mode .ops-map-bottom{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  height:82px!important;min-height:82px!important;max-height:82px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+  padding:7px 9px!important;gap:6px!important;border-radius:0!important;
+  background:#071322f5!important;border-top:1px solid #34516b!important;
+  scrollbar-width:thin!important;z-index:600!important;
+}
+body.ops-command-mode .ops-map-bottom label{flex:0 0 116px!important;min-width:116px!important}
+body.ops-command-mode .ops-map-bottom input{flex:0 0 110px!important;width:110px!important}
+body.ops-command-mode .ops-map-bottom select{max-width:140px!important}
+body.ops-command-mode .ops-map-bottom button{flex:0 0 auto!important;min-height:48px!important}
+body.ops-command-mode .ops-map-status{bottom:96px!important}
+body.ops-command-mode .ops-map-layers{max-height:calc(100% - 170px)!important;overflow:auto!important}
+@media(max-width:1450px) and (min-width:901px){
+ body.ops-command-mode .ops-header{
+  grid-template-columns:minmax(210px,1.1fr) 150px minmax(310px,1.6fr) repeat(3,minmax(65px,.42fr)) minmax(160px,.9fr) 95px!important;
+  gap:6px!important;padding:7px 9px!important;height:84px!important;min-height:84px!important;max-height:84px!important;flex-basis:84px!important;
+ }
+ body.ops-command-mode .ops-brand h1{font-size:16px!important}
+ body.ops-command-mode .ops-metric small{font-size:8px!important}
+ body.ops-command-mode .ops-load>small{font-size:7px!important}
+ body.ops-command-mode .ops-demo-actions button{font-size:9px!important;padding:5px 8px!important}
+}
+@media(max-width:1100px) and (min-width:621px){
+ body.ops-command-mode .ops-header{
+  height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;
+  grid-template-columns:minmax(210px,1fr) 150px minmax(280px,1.4fr) repeat(3,minmax(62px,.4fr))!important;
+  grid-template-rows:58px 54px!important;
+ }
+ body.ops-command-mode .ops-load{display:none!important}
+ body.ops-command-mode .ops-live{grid-column:6!important;grid-row:2!important}
+ body.ops-command-mode .ops-brand{grid-column:1!important;grid-row:1!important}
+ body.ops-command-mode .ops-persona{grid-column:2!important;grid-row:1!important}
+ body.ops-command-mode .ops-modes{grid-column:3 / 7!important;grid-row:2!important}
+ body.ops-command-mode .ops-metric:nth-of-type(4){grid-column:4!important;grid-row:1!important}
+ body.ops-command-mode .ops-metric:nth-of-type(5){grid-column:5!important;grid-row:1!important}
+ body.ops-command-mode .ops-metric:nth-of-type(6){grid-column:6!important;grid-row:1!important}
+}
+@media(max-width:900px){
+ body.ops-command-mode .ops-workspace{grid-template-columns:minmax(190px,31%) minmax(0,1fr)!important}
+ body.ops-command-mode .ops-details{display:none!important}
+}
+@media(max-width:620px){
+ body.ops-command-mode .ops-header{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto auto!important;
+  height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;
+  padding:8px!important;gap:7px!important;overflow:visible!important;
+ }
+ body.ops-command-mode .ops-brand{grid-column:1 / -1!important;grid-row:1!important}
+ body.ops-command-mode .ops-brand h1{white-space:normal!important;font-size:18px!important}
+ body.ops-command-mode .ops-persona{display:none!important}
+ body.ops-command-mode .ops-modes{grid-column:1 / -1!important;grid-row:2!important;overflow-x:auto!important}
+ body.ops-command-mode .ops-metric{grid-row:3!important;height:46px!important}
+ body.ops-command-mode .ops-load{display:none!important}
+ body.ops-command-mode .ops-live{grid-column:3!important;grid-row:1!important;justify-self:end!important}
+ body.ops-command-mode .ops-demo-line{flex-wrap:wrap!important}
+ body.ops-command-mode .ops-phase{display:none!important}
+ body.ops-command-mode .ops-demo-actions{flex-wrap:nowrap!important;overflow-x:auto!important;padding-bottom:4px!important}
+ body.ops-command-mode .ops-demo-actions button{flex:0 0 auto!important}
+ body.ops-command-mode .ops-workspace{
+  display:flex!important;flex-direction:column!important;overflow:auto!important;min-height:0!important;
+ }
+ body.ops-command-mode .ops-queue{flex:0 0 auto!important;max-height:240px!important;min-height:150px!important}
+ body.ops-command-mode .ops-map-area{flex:0 0 470px!important;height:470px!important;min-height:470px!important}
+ body.ops-command-mode .ops-map{bottom:106px!important}
+ body.ops-command-mode .ops-map-bottom{height:100px!important;min-height:100px!important;max-height:100px!important}
+ body.ops-command-mode .ops-map-status{bottom:112px!important}
+ body.ops-command-mode .ops-map-layers{width:125px!important;top:58px!important;right:7px!important}
+}
 </style></head><body data-palette="daybreak">
 <div class="shell">
 <aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
