@@ -42,6 +42,17 @@ const listeners=[];const setRange=n=>{range=n;store.set('range',n);listeners.for
 
 /* window manager */
 const desk=$('#desk'),wins={};let z=10,order=[];
+
+/* Apply the desktop wallpaper immediately at startup.
+   Previously this only happened when Display Settings was opened. */
+(()=>{
+ const savedWallpaper=store.get('customWallpaper',null);
+ const defaultWallpaper="url('WhatsApp%20Image%202026-12-23%20at%2010.34.03.jpeg?v=wallpaper-20261223b')";
+ desk.style.setProperty('background-image',savedWallpaper||defaultWallpaper,'important');
+ desk.style.setProperty('background-position','center','important');
+ desk.style.setProperty('background-size','cover','important');
+ desk.style.setProperty('background-repeat','no-repeat','important');
+})();
 function toFront(id){const w=wins[id];if(!w)return;w.el.hidden=false;w.min=false;w.el.style.zIndex=++z;order=order.filter(x=>x!==id).concat(id);paint();w.onshow?.()}
 function topWin(){return [...order].reverse().find(i=>wins[i]&&!wins[i].min)}
 function paint(){const top=topWin();for(const[id,w]of Object.entries(wins))w.el.classList.toggle('on',id===top);
