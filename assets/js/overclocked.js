@@ -17,7 +17,6 @@ rail:pix(['................','..kkkkkkkkkk....','..krrrrrrrrk....','..krrrrrrrrk
 over:pix(['................','.kkkkkkkkkkkk...','.kwwwwwwwwwwk...','.kwbbbbbwwwwk...','.kwwwwwwwwwwk...','.kwddddddddwk...','.kwwwwwwwwwwk...','.kwddddddwwwk...','.kwwwwwwwwwwk...','.kwddddddkkkkk..','.kwwwwwwkyyyyyk.','.kwwwwwwkykkyyk.','.kwwwwwwkyyyyyk.','.kkkkkkkkkkkkkk.','................','................']),
 chart:pix(['................','.k..............','.k..........rr..','.k..........rr..','.k......yy..rr..','.k......yy..rr..','.k..bb..yy..rr..','.k..bb..yy..rr..','.k..bb..yy..rr..','.k..bb..yy..rr..','.k..bb..yy..rr..','.kkkkkkkkkkkkkk.','................','................','................','................']),
 orders:pix(['................','.....kkkkkk.....','...kkyyyyyykk...','.kkyyyyyyyyyykk.','.kookkyyyykkook.','.koooookkooooook','.koooooookoooook','.koooooookoooook','.koooooookoooook','.kkooooookooookk','...kkooookookk..','.....kkookkk....','.......kkk......','................','................','................']),
-tasks:pix(['................','..kkkkkkkkkkk...','..kwwwwwwwwwk...','..kwnwwddddwk...','..knwnwwwwwwk...','..kwnwwddddwk...','..kwwwwwwwwwk...','..kwnwwddddwk...','..knwnwwwwwwk...','..kwnwwddddwk...','..kwwwwwwwwwk...','..kwddwddddwk...','..kwwwwwwwwwk...','..kkkkkkkkkkk...','................','................']),
 note:pix(['................','...d.d.d.d.d....','..kkkkkkkkkkk...','..kccccccccck...','..kwwwwwwwwwk...','..kwbbbbbbwwk...','..kwwwwwwwwwk...','..kwbbbbbwwwk...','..kwwwwwwwwwk...','..kwbbbbbbbwk...','..kwwwwwwwwwk...','..kwbbbbwwwwk...','..kwwwwwwwwwk...','..kkkkkkkkkkk...','................','................']),
 mon:pix(['................','.kkkkkkkkkkkkkk.','.kggggggggggggk.','.kgkkkkkkkkkkgk.','.kgkkkkkkklkkgk.','.kgkkklkklklkgk.','.kgkklklklkklgk.','.kglkkkklkkkkgk.','.kgkkkkkkkkkkgk.','.kggggggggggggk.','.kkkkkkkkkkkkkk.','......kggk......','...kkkkkkkkkk...','...kggggggggk...','...kkkkkkkkkk...','................']),
 cal:pix(['................','...k.......k....','.kkkkkkkkkkkkk..','.krrrrrrrrrrrk..','.krrrrrrrrrrrk..','.kwwwwwwwwwwwk..','.kwdwdwdwdwdwk..','.kwwwwwwwwwwwk..','.kwdwdwrrwdwdk..','.kwwwwwrrwwwwk..','.kwdwdwdwdwdwk..','.kwwwwwwwwwwwk..','.kkkkkkkkkkkkk..','................','................','................']),
@@ -174,16 +173,6 @@ $('tbody',b).onclick=e=>pick(e.target.closest('tr'));$('tbody',b).onkeydown=e=>{
 $('#q',b).oninput=draw;$('#f',b).onchange=draw;
 w.copy=()=>{const o=ORDERS.find(x=>x.id===sel);if(!o){status('Select an order first');return}const t=`#${o.id} ${o.who}, ${o.item}, ${inr(o.amt)}, ${o.st}`;navigator.clipboard?.writeText(t).then(()=>status('Copied order #'+o.id),()=>status('Copy was blocked: '+t))};draw()}},
 
-tasks:{title:'To-Do List',icon:'tasks',pos:[632,322,320,270],menu:(w,id)=>({File:[['Clear finished',()=>w.clear()],null,...fileMenu(id)],Help:helpMenu}),
-build(b,status,w){b.innerHTML='<form class="row" style="flex-wrap:nowrap"><input type="text" id="nt" placeholder="New task" aria-label="New task" maxlength="80" style="flex:1"><button>Add</button></form><ul class="sunk tasks"></ul><div class="prog" role="progressbar" aria-label="Tasks done" aria-valuemin="0" aria-valuemax="100"></div>';
-let list=store.get('tasks',[['Reply to Meera about refund',false],['Restock ceramic mugs',false],['Ship order #4093',true],['Plan New Year sale banner',false],['Back up to floppy disk',true]]);
-const draw=()=>{store.set('tasks',list);$('ul',b).innerHTML=list.length?list.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${t[1]?'checked':''}><span>${esc(t[0])}</span></label><button data-del="${i}" aria-label="Delete task">✕</button></li>`).join(''):'<li>Nothing to do. Add a task above.</li>';
-const done=list.filter(t=>t[1]).length,p=list.length?done/list.length:0;const pr=$('.prog',b);pr.innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<Math.round(p*20)?'f':''}"></i>`).join('');pr.setAttribute('aria-valuenow',Math.round(p*100));status(`${done} of ${list.length} done`,Math.round(p*100)+'%')};
-$('form',b).onsubmit=e=>{e.preventDefault();const v=$('#nt',b).value.trim();if(!v){$('#nt',b).focus();return}list.unshift([v,false]);$('#nt',b).value='';beep(880);draw()};
-$('ul',b).onchange=e=>{list[e.target.dataset.i][1]=e.target.checked;beep(e.target.checked?880:440);draw()};
-$('ul',b).onclick=e=>{const d=e.target.dataset.del;if(d!==undefined){list.splice(d,1);draw()}};
-w.clear=()=>{list=list.filter(t=>!t[1]);draw()};draw()}},
-
 note:{title:'Jotter',icon:'note',pos:[240,90,380,300],menu:(w,id)=>({File:fileMenu(id),Edit:[['Insert time and date',()=>w.stamp()],['Select all',()=>w.all()]],Help:helpMenu}),
 build(b,status,w){b.innerHTML='<textarea id="note" aria-label="Note" spellcheck="false"></textarea>';const t=$('textarea',b);t.value=store.get('note','Shop notes\n----------\nHoliday orders close 23 Dec.\nCall the courier about pickup.\n');
 const up=()=>{store.set('note',t.value);const before=t.value.slice(0,t.selectionStart).split('\n');status(`${t.value.length} characters`,`Ln ${before.length}, Col ${before.at(-1).length+1}`)};
@@ -232,7 +221,7 @@ const WALL={Teal:'#2b7a78',Plum:'#5d3b6e',Navy:'#1d3461',Slate:'#4a5560',Moss:'#
 function setLook(c,t){const s=document.documentElement.style;c=c||store.get('wall',WALL.Teal);t=t||store.get('title','Harbor');if(!TITLE[t])t='Harbor';store.set('wall',c);store.set('title',t);s.setProperty('--desk',c);s.setProperty('--t1',TITLE[t][0]);s.setProperty('--t2',TITLE[t][1]);s.setProperty('--sel',TITLE[t][0])}
 
 /* desktop, start menu, tray */
-const LIST=['google','finder','railways','saferoute','over','chart','orders','tasks','note','mon','cal','disp'];
+const LIST=['google','finder','railways','saferoute','over','chart','orders','note','mon','cal','disp'];
 for(const id of LIST){const b=el(`<button class="ico">${I[APPS[id].icon]}<span>${APPS[id].title}</span></button>`);let type='mouse';
 b.onpointerdown=e=>{type=e.pointerType};b.onclick=e=>{$$('.ico').forEach(x=>x.classList.toggle('sel',x===b));if(type!=='mouse'||e.detail===0)open(id)};b.ondblclick=()=>open(id);b.title='Double-click to open '+APPS[id].title;$('#icons').append(b)}
 function cascade(){Object.keys(wins).forEach((id,i)=>{const w=wins[id];if(w.prev)toggleMax(id);Object.assign(w.el.style,{left:90+i*26+'px',top:8+i*26+'px'});toFront(id)})}
