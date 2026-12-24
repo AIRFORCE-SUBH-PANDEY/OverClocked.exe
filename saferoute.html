@@ -1114,6 +1114,135 @@ body.ops-command-mode .ops-map-layers{max-height:calc(100% - 170px)!important;ov
  body.ops-command-mode .ops-map-status{bottom:112px!important}
  body.ops-command-mode .ops-map-layers{width:125px!important;top:58px!important;right:7px!important}
 }
+
+
+/* FINAL ECC STABILIZATION — explicit header grid and true flexible map region.
+   These rules intentionally supersede earlier experimental responsive overrides. */
+body.ops-command-mode .shell,
+body.ops-command-mode .main,
+body.ops-command-mode .content,
+body.ops-command-mode #view{
+  height:100vh!important;min-height:0!important;max-height:100vh!important;
+  overflow:hidden!important;
+}
+.ops-command{
+  width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+}
+.ops-command .ops-header{
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:minmax(205px,1.2fr) 155px minmax(285px,1.7fr) repeat(3,minmax(68px,.42fr)) minmax(170px,1fr) 100px!important;
+  grid-template-rows:58px 38px!important;
+  grid-template-areas:
+    "brand persona modes active critical opmetric . ."
+    ". . . . . . load live"!important;
+  align-items:center!important;align-content:center!important;
+  gap:6px 8px!important;padding:7px 12px!important;
+  height:112px!important;min-height:112px!important;max-height:112px!important;
+  flex:0 0 112px!important;overflow:hidden!important;
+}
+.ops-command .ops-brand{grid-area:brand!important;min-width:0!important;width:auto!important;margin:0!important}
+.ops-command .ops-brand h1{font-size:clamp(16px,1.1vw,20px)!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.ops-command .ops-persona{grid-area:persona!important;width:auto!important;min-width:0!important}
+.ops-command .ops-persona select{width:100%!important;min-height:38px!important}
+.ops-command .ops-modes{grid-area:modes!important;min-width:0!important;width:100%!important;display:flex!important;flex-wrap:nowrap!important;gap:2px!important}
+.ops-command .ops-modes button{flex:1 1 0!important;min-width:0!important;padding:7px 4px!important;font-size:clamp(9px,.7vw,11px)!important;white-space:nowrap!important}
+.ops-command .ops-metric:nth-of-type(4){grid-area:active!important}
+.ops-command .ops-metric:nth-of-type(5){grid-area:critical!important}
+.ops-command .ops-metric:nth-of-type(6){grid-area:opmetric!important}
+.ops-command .ops-metric{width:auto!important;min-width:0!important;height:52px!important;padding:4px!important}
+.ops-command .ops-load{
+  grid-area:load!important;width:auto!important;min-width:0!important;max-width:none!important;
+  height:34px!important;box-sizing:border-box!important;padding:4px 9px!important;
+  display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;gap:8px!important;
+}
+.ops-command .ops-load>div{display:flex!important;gap:7px!important;white-space:nowrap!important}
+.ops-command .ops-load>i{height:5px!important;margin:0!important}
+.ops-command .ops-load>small{white-space:nowrap!important;font-size:8px!important}
+.ops-command .ops-live{
+  grid-area:live!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:3px!important;
+  min-width:0!important;white-space:nowrap!important;font-size:9px!important;
+}
+.ops-command .ops-demo{flex:0 0 auto!important;min-height:0!important;padding:7px 12px 8px!important}
+.ops-command .ops-demo-line{min-height:22px!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:9px!important}
+.ops-command .ops-phase{margin-left:auto!important;white-space:nowrap!important}
+.ops-command .ops-demo-actions{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:6px!important}
+.ops-command .ops-demo-actions button{min-height:36px!important;padding:6px 10px!important;font-size:10px!important;white-space:nowrap!important}
+.ops-command .ops-workspace{
+  flex:1 1 0!important;min-height:0!important;min-width:0!important;height:auto!important;
+  display:grid!important;grid-template-columns:minmax(220px,20%) minmax(0,1fr) minmax(235px,21%)!important;
+  overflow:hidden!important;
+}
+.ops-command .ops-queue,.ops-command .ops-details{min-height:0!important;max-height:100%!important;overflow:auto!important}
+.ops-command .ops-map-area{position:relative!important;display:block!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important}
+.ops-command .ops-map{
+  position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:82px!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+}
+.ops-command .ops-map-bottom{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  height:76px!important;min-height:76px!important;max-height:76px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+  padding:6px 8px!important;gap:6px!important;border-radius:0!important;
+  background:#071322f5!important;border-top:1px solid #34516b!important;
+  z-index:600!important;scrollbar-width:thin!important;
+}
+.ops-command .ops-map-bottom label{flex:0 0 112px!important;min-width:112px!important}
+.ops-command .ops-map-bottom input{flex:0 0 100px!important;width:100px!important}
+.ops-command .ops-map-bottom select{max-width:130px!important}
+.ops-command .ops-map-bottom button{flex:0 0 auto!important;min-height:44px!important}
+.ops-command .ops-map-status{bottom:90px!important}
+.ops-command .ops-map-layers{max-height:calc(100% - 155px)!important;overflow:auto!important}
+@media(min-width:1500px){
+ .ops-command .ops-header{
+  height:88px!important;min-height:88px!important;max-height:88px!important;flex-basis:88px!important;
+  grid-template-rows:64px!important;
+  grid-template-areas:"brand persona modes active critical opmetric load live"!important;
+ }
+ .ops-command .ops-load{height:52px!important;display:block!important;padding:8px 10px!important}
+ .ops-command .ops-load>i{margin:6px 0!important}
+}
+@media(max-width:1100px) and (min-width:761px){
+ .ops-command .ops-header{
+  grid-template-columns:minmax(190px,1fr) 140px minmax(260px,1.5fr) repeat(3,minmax(60px,.4fr))!important;
+  grid-template-areas:"brand persona modes active critical opmetric" ". . . load load live"!important;
+  grid-template-rows:54px 34px!important;height:100px!important;min-height:100px!important;max-height:100px!important;flex-basis:100px!important;
+ }
+ .ops-command .ops-load{display:grid!important}
+ .ops-command .ops-workspace{grid-template-columns:minmax(185px,28%) minmax(0,1fr)!important}
+ .ops-command .ops-details{display:none!important}
+}
+@media(max-width:760px){
+ body.ops-command-mode .shell,body.ops-command-mode .main,body.ops-command-mode .content,body.ops-command-mode #view{
+  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important
+ }
+ .ops-command{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
+ .ops-command .ops-header{
+  height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto auto!important;
+  grid-template-areas:"brand brand live" "modes modes modes" "active critical opmetric"!important;
+  padding:10px!important;gap:8px!important;overflow:visible!important
+ }
+ .ops-command .ops-brand h1{white-space:normal!important;font-size:18px!important}
+ .ops-command .ops-persona,.ops-command .ops-load{display:none!important}
+ .ops-command .ops-modes{overflow-x:auto!important}
+ .ops-command .ops-metric{height:48px!important}
+ .ops-command .ops-demo-line{flex-wrap:wrap!important}
+ .ops-command .ops-phase{display:none!important}
+ .ops-command .ops-demo-actions{flex-wrap:nowrap!important;overflow-x:auto!important;padding-bottom:4px!important}
+ .ops-command .ops-demo-actions button{flex:0 0 auto!important}
+ .ops-command .ops-workspace{display:flex!important;flex-direction:column!important;overflow:visible!important;min-height:0!important}
+ .ops-command .ops-queue{flex:0 0 auto!important;max-height:240px!important;min-height:150px!important}
+ .ops-command .ops-details{display:block!important;max-height:none!important;overflow:visible!important}
+ .ops-command .ops-map-area{flex:0 0 470px!important;height:470px!important;min-height:470px!important}
+ .ops-command .ops-map{bottom:100px!important}
+ .ops-command .ops-map-bottom{height:94px!important;min-height:94px!important;max-height:94px!important}
+ .ops-command .ops-map-status{bottom:104px!important}
+ .ops-command .ops-map-layers{width:125px!important;top:56px!important;right:7px!important}
+}
 </style></head><body data-palette="daybreak">
 <div class="shell">
 <aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
