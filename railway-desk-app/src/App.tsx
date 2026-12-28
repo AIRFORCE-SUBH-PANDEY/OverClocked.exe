@@ -8,7 +8,7 @@ export default function App() {
   const [message, setMessage] = useState(0);
   const [cloud, setCloud] = useState("Existing Railway Desk is available below");
   const current = useMemo(() => messages[message], [message]);
-  const legacyUrl = "../railway-desk.html";
+  const legacyUrl = "../railway-desk-legacy.html";
 
   return (
     <main className="min-h-screen bg-[#e7edf1] text-[#142f43]">
