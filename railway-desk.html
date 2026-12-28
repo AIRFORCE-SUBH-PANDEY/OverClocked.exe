@@ -31,16 +31,17 @@ const catalogue = [["12951","Mumbai Rajdhani","Mumbai","New Delhi"],["12952","Mu
 const initial=()=>({trains:catalogue.map(t=>({...t})),bookings:[]});
 // React-powered Aceternity-style Text Flipping Board, mounted into this HTML dashboard.
 const FLIP_MESSAGES=["WELCOME TO RAILWAY DESK","YOUR JOURNEY STARTS HERE","BOOK • TRAVEL • EXPLORE","NATIONAL RAIL NETWORK"];
-let flipRoot=null,flipMessageIndex=0,flipTimer=null,reactBoardFactory=null;
+let flipRoot=null,flipHost=null,flipMessageIndex=0,flipTimer=null,reactBoardFactory=null,reactBoardPromise=null;
 async function startFlipBoard(){
  const host=document.querySelector("[data-flip-board]");if(!host)return;
  try{
   if(!reactBoardFactory){
-   const [ReactModule,ReactDOMModule,MotionModule]=await Promise.all([
+   if(!reactBoardPromise)reactBoardPromise=Promise.all([
     import("https://esm.sh/react@19.1.0"),
     import("https://esm.sh/react-dom@19.1.0/client?external=react"),
     import("https://esm.sh/motion@12.23.24/react?external=react")
    ]);
+   const [ReactModule,ReactDOMModule,MotionModule]=await reactBoardPromise;
    const React=ReactModule.default||ReactModule,h=React.createElement;
    const {useEffect,useMemo,useRef,useState}=React,{createRoot}=ReactDOMModule,{motion}=MotionModule;
    const FLAP_CHARS=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$()-+&;:'\"%,./?°";
@@ -93,7 +94,7 @@ async function startFlipBoard(){
    }
    reactBoardFactory={createRoot,Board};
   }
-  if(!flipRoot)flipRoot=reactBoardFactory.createRoot(host);
+  if(!flipRoot||flipHost!==host){if(flipRoot)flipRoot.unmount();flipRoot=reactBoardFactory.createRoot(host);flipHost=host;}
   flipRoot.render(React.createElement(reactBoardFactory.Board,{text:FLIP_MESSAGES[flipMessageIndex]}));
   if(flipTimer)clearInterval(flipTimer);
   flipTimer=setInterval(()=>{flipMessageIndex=(flipMessageIndex+1)%FLIP_MESSAGES.length;flipRoot.render(React.createElement(reactBoardFactory.Board,{text:FLIP_MESSAGES[flipMessageIndex]}));},6000);
