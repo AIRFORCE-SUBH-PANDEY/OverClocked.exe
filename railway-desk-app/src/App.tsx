@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Activity, ArrowUpRight, Cloud, ExternalLink, Gauge, TrainFront } from "lucide-react";
 import { TextFlippingBoard } from "@/components/ui/text-flipping-board";
 
-const messages = ["WELCOME TO RAILWAY DESK", "YOUR JOURNEY STARTS HERE", "BOOK • TRAVEL • EXPLORE", "NATIONAL RAIL NETWORK"];
+const messages = ["WELCOME TO RAILWAY DESK", "ALL INDIA TRAIN NETWORK", "BOOK YOUR JOURNEY", "INDIAN RAILWAYS • PASSENGER SERVICES"];
 
 export default function App() {
   const [message, setMessage] = useState(0);
@@ -39,7 +39,7 @@ export default function App() {
           </div>
         </div>
 
-        <TextFlippingBoard text={current} duration={1.2}/>
+        <TextFlippingBoard text={current} duration={1.2} className="max-w-[1100px] dark"/>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 shadow-sm">
           <div className="flex items-center gap-2"><Cloud size={15}/><span>{cloud}</span></div>
