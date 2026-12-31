@@ -376,7 +376,7 @@ build(b,status,w){
  if(/^(what time|time now|current time)/.test(t))return{reply:'The current local time is '+new Date().toLocaleTimeString()+'.',action:null};
  if(/^(what date|today'?s date|current date)/.test(t))return{reply:'Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.',action:null};
  const m=t.match(/^(?:open|launch|start|show|go to)\s+(.+)/);if(m){const id=appFor(m[1]);if(id){open(id);return{reply:'Opening '+APPS[id].title+'.',action:null}}}
- if(/^(search|google)\s+(.+)/.test(t)){open('google');return{reply:'Google Search is open. Enter this query in its search box: '+t.replace(/^(search|google)\s+/,'')+'.',action:null}}
+ if(/^(search|google)\s+(.+)/.test(t)){const query=t.replace(/^(search|google)\s+/,'');open('google');setTimeout(()=>{const form=wins.google?.el.querySelector('#gc-query');if(form){form.elements.q.value=query;form.requestSubmit()}},250);return{reply:'Opened Google Search and submitted: '+query,action:null}}
  const note=t.match(/^(?:note|remember|write down|save note)\s*[:\-]?\s*(.+)/);if(note){open('note');setTimeout(()=>{const w=wins.note,ta=w?.el.querySelector('textarea');if(ta){ta.value+=(ta.value.endsWith('\n')?'':'\n')+note[1];ta.dispatchEvent(new Event('input',{bubbles:true}))}},80);return{reply:'Added that to Jotter and saved it on this device.',action:null}}
  const id=appFor(t);if(id){open(id);return{reply:'Opened '+APPS[id].title+'.',action:null}}
  return{reply:'I can take desktop actions in local mode. Try “open SignalZero”, “open Railway Desk”, “show open windows”, “search Bengaluru weather”, or “note: call the team”. For broader questions, connect an OpenAI-compatible model in Settings.',action:null}
