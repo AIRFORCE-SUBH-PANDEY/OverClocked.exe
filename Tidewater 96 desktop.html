@@ -498,8 +498,11 @@ LIST.forEach(id=>add(APPS[id].icon,APPS[id].title,()=>open(id)));l.append(el('<h
 document.body.append(pop);popBtn=sb;sb.classList.add('down');sb.setAttribute('aria-expanded','true');$('button',pop).focus({preventScroll:true})};
 function shutdown(){[0,1,2].forEach(i=>beep([784,587,392][i],.15,i*.16));const o=el('<div id="off" role="alertdialog" aria-label="Shut down"><div>It is now safe to turn off<br>your computer.</div><button style="font:20px var(--ui);color:#111">Restart</button></div>');document.body.append(o);$('button',o).focus();$('button',o).onclick=()=>{o.remove();beep(523,.12);beep(784,.2,.12)}}
 const snd=$('#snd');const sndPaint=()=>{snd.innerHTML=I[sound?'spk':'mute'];snd.title=sound?'Sound is on':'Sound is off';snd.setAttribute('aria-label',sound?'Turn sound off':'Turn sound on')};snd.onclick=()=>{sound=!sound;sndPaint();beep(523);beep(784,.12,.08)};sndPaint();
-const clock=()=>{const n=new Date(),c=$('#clock');c.textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});c.title=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};clock();setInterval(clock,1000);
-$('#clock').onclick=()=>open('cal');
+const clock=()=>{const n=new Date(),c=$('#clock');c.innerHTML='<span class="tw-time">'+n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true})+'</span><span class="tw-date">'+n.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+'</span>';c.title=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const t=$('#tw-clock-time');if(t)t.textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});const d=$('#tw-clock-date');if(d)d.textContent=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});};clock();setInterval(clock,1000);
+const fly=el('<section id="tw-clock-flyout" aria-label="Date and time" hidden><div class="tw-fly-head"><div><small>LOCAL TIME</small><strong id="tw-clock-time"></strong></div><div class="tw-fly-mark">96</div></div><div class="tw-fly-date" id="tw-clock-date"></div><div class="tw-fly-foot"><span>Calendar</span><button type="button" id="tw-open-calendar">Open calendar</button></div></section>');document.body.append(fly);
+$('#clock').setAttribute('role','button');$('#clock').setAttribute('tabindex','0');$('#clock').setAttribute('aria-label','Show date and time');
+const toggleClock=()=>{fly.hidden=!fly.hidden;$('#clock').setAttribute('aria-expanded',String(!fly.hidden));clock()};$('#clock').onclick=toggleClock;$('#clock').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleClock()}};
+$('#tw-open-calendar').onclick=()=>{fly.hidden=true;open('cal')};document.addEventListener('pointerdown',e=>{if(!fly.hidden&&!fly.contains(e.target)&&e.target!==$('#clock')){fly.hidden=true;$('#clock').setAttribute('aria-expanded','false')}});
 
 /* boot: open the working set */
 setLook();
@@ -507,4 +510,39 @@ setLook();
 const tip=el(`<div id="balloon" role="status"><b>Welcome to Tidewater 96</b><br>${phone()?'Open programs from the Start button.':'Double-click an icon or press Start to open a program.'}<button aria-label="Dismiss tip">✕</button></div>`);document.body.append(tip);$('button',tip).onclick=()=>tip.remove();setTimeout(()=>tip.remove(),7000);
 </script>
 
+<style id="tw96-polish-v2">
+:root{--tw-glass:rgba(12,25,44,.86);--tw-line:rgba(190,220,255,.22)}
+html,body{background:#07162b!important}
+#desk{height:calc(100dvh - 66px)!important;min-height:260px!important;isolation:isolate!important;overflow:hidden!important;background-color:#071a36!important;background-image:radial-gradient(ellipse 46% 64% at 74% 43%,rgba(75,170,255,.72),transparent 72%),radial-gradient(ellipse 38% 55% at 23% 76%,rgba(15,104,211,.72),transparent 74%),radial-gradient(ellipse 30% 44% at 52% 8%,rgba(112,181,255,.62),transparent 75%),conic-gradient(from 218deg at 58% 52%,rgba(14,61,117,.08),rgba(83,165,242,.24),rgba(6,27,61,.18),rgba(27,92,159,.4),rgba(14,61,117,.08)),linear-gradient(135deg,#06152e,#0d315c 47%,#07162d)!important;background-size:cover!important;background-position:center!important}
+#desk:after{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;opacity:.48;background:radial-gradient(ellipse 52% 22% at 66% 45%,rgba(120,207,255,.5),transparent 70%),radial-gradient(ellipse 42% 18% at 44% 70%,rgba(28,126,229,.45),transparent 72%);transform:rotate(-22deg);filter:blur(22px)}
+#icons{z-index:2!important;inset:22px auto 18px 22px!important;grid-template-rows:repeat(auto-fill,minmax(92px,auto))!important;grid-auto-columns:104px!important;gap:13px 9px!important;max-width:calc(100% - 44px)!important}
+.ico{width:94px!important;min-height:88px!important;border-radius:10px!important;transition:background .16s,border-color .16s,transform .16s!important}
+.ico:hover{background:rgba(222,240,255,.12)!important;border-color:rgba(211,235,255,.25)!important;transform:translateY(-1px)}
+.ico svg{width:44px!important;height:44px!important;border-radius:13px!important;background:linear-gradient(145deg,#f5fbff,#d7eaff)!important;box-shadow:0 7px 20px rgba(0,0,0,.25),inset 0 1px #fff!important}
+.ico span{font-size:12px!important;font-weight:600!important;text-shadow:0 2px 5px #001329,0 0 8px #001329!important}
+#task{height:66px!important;left:0!important;right:0!important;bottom:0!important;justify-content:center!important;gap:9px!important;padding:8px 190px 8px 16px!important;background:rgba(8,19,35,.83)!important;border-top:1px solid rgba(185,218,255,.2)!important;box-shadow:0 -12px 34px rgba(0,0,0,.24)!important;backdrop-filter:blur(28px) saturate(1.5)!important;-webkit-backdrop-filter:blur(28px) saturate(1.5)!important}
+#startbtn{height:46px!important;min-width:54px!important;border-radius:12px!important;color:#eef7ff!important;background:rgba(130,184,239,.1)!important;border:1px solid rgba(180,216,255,.14)!important}
+#startbtn:hover,#startbtn.down{background:rgba(94,164,236,.23)!important;border-color:rgba(168,211,255,.38)!important}
+#startbtn svg{width:27px!important;height:27px!important}
+#tasks{gap:6px!important;max-width:min(62vw,760px)!important}
+#tasks button{height:46px!important;max-width:174px!important;border-radius:11px!important;color:#e4efff!important;background:rgba(130,184,239,.07)!important;border:1px solid transparent!important;transition:background .15s,border-color .15s!important}
+#tasks button:hover{background:rgba(130,184,239,.16)!important;border-color:rgba(190,220,255,.14)!important}
+#tasks button.down{background:rgba(73,143,215,.25)!important;border-color:rgba(155,205,255,.42)!important;box-shadow:inset 0 -2px #6db8ff,0 4px 12px rgba(0,0,0,.16)!important}
+#tray{right:12px!important;top:7px!important;height:50px!important;gap:8px!important;padding:0 10px!important;border:1px solid transparent!important;border-radius:12px!important;color:#eff6ff!important}
+#tray:hover{background:rgba(130,184,239,.13)!important;border-color:rgba(190,220,255,.13)!important}
+#tray button{color:#eff6ff!important;border-radius:8px!important}
+#clock{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-end!important;gap:2px!important;min-width:104px!important;height:46px!important;padding:4px 7px!important;border-radius:8px!important;color:#f2f7ff!important;cursor:pointer!important;font-variant-numeric:tabular-nums!important}
+#clock .tw-time{font:600 12px/1.1 var(--ui)!important}#clock .tw-date{font:500 11px/1.1 var(--ui)!important;color:#b8cbe1!important}
+#clock:hover,#clock[aria-expanded=true]{background:rgba(130,184,239,.18)!important}
+.win{max-width:calc(100vw - 28px)!important;max-height:calc(100dvh - 92px)!important;border-radius:13px!important;box-shadow:0 26px 72px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.12)!important}
+.win.on{outline:1px solid rgba(125,190,255,.62)!important}.bar{background:linear-gradient(180deg,#f8fbff,#eaf1f9)!important}.body{min-height:0!important;overflow:auto!important;overscroll-behavior:contain!important}
+#tw-clock-flyout{position:fixed;z-index:12000;right:14px;bottom:76px;width:min(360px,calc(100vw - 24px));padding:20px;border:1px solid rgba(202,225,250,.32);border-radius:18px;background:linear-gradient(145deg,rgba(20,39,64,.97),rgba(9,23,43,.97));color:#eff6ff;box-shadow:0 22px 65px rgba(0,0,0,.48);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4)}
+#tw-clock-flyout[hidden]{display:none!important}.tw-fly-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid rgba(197,222,250,.16)}
+.tw-fly-head small{display:block;color:#8eabc9;font-size:10px;font-weight:700;letter-spacing:1.8px;margin-bottom:7px}.tw-fly-head strong{display:block;font-size:30px;line-height:1.15;font-weight:650;font-variant-numeric:tabular-nums}
+.tw-fly-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#1a78c8,#174b88);border:1px solid rgba(174,220,255,.32);font-weight:800;font-size:18px}
+.tw-fly-date{padding:18px 0 20px;color:#d6e5f7;font-size:14px}.tw-fly-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#91aac5;font-size:12px}
+.tw-fly-foot button{border:1px solid rgba(155,202,248,.28)!important;border-radius:8px!important;background:rgba(70,143,215,.2)!important;color:#f3f8ff!important;padding:8px 12px!important;min-height:34px!important}
+@media(max-width:700px){#desk{height:calc(100dvh - 62px - env(safe-area-inset-bottom,0px))!important}#task{height:62px!important;padding:5px 118px 5px 6px!important;gap:3px!important}#startbtn{height:44px!important;min-width:42px!important}#tasks{max-width:none!important;gap:3px!important}#tasks button{height:42px!important;min-width:38px!important}#tray{right:3px!important;top:5px!important;height:50px!important;gap:2px!important}#clock{min-width:88px!important;height:44px!important;padding:3px 4px!important}#clock .tw-time{font-size:11px!important}#clock .tw-date{font-size:10px!important}#icons{inset:auto!important;padding:14px 8px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important}.win{max-height:calc(100dvh - 62px - env(safe-area-inset-bottom,0px))!important}#tw-clock-flyout{right:8px;bottom:70px;width:min(340px,calc(100vw - 16px))}}
+@media(max-width:390px){#clock{min-width:78px!important}#tray{gap:0!important}#task{padding-right:103px!important}}
+</style>
 </body></html>
