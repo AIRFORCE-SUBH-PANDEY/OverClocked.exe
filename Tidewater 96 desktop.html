@@ -91,7 +91,7 @@ button{border-radius:7px}
 }
 @media(min-width:701px){#task{padding-left:180px!important}#startbtn span{display:none}}
 </style>
-</style></head><body>
+<style id="tidewater-start-search">#start #tw-start-search{height:42px;width:100%;flex:none;margin:0 0 4px;padding:0 13px;border:1px solid #d4deea;border-radius:8px;background:#fff;color:#26374c;font:13px var(--ui)}#start .list button[hidden],#start .list hr[hidden]{display:none!important}</style></style></head><body>
 <title>Tidewater 96 desktop</title>
 <meta name="claude:search" content="A retro 1990s desktop-style dashboard with draggable windows, a taskbar and start menu. It shows sample sales figures, a chart, orders, a notepad, a calendar clock and a simulated system monitor.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap">
@@ -491,8 +491,8 @@ b.onpointerdown=e=>{type=e.pointerType};b.onclick=e=>{$$('.ico').forEach(x=>x.cl
 function cascade(){Object.keys(wins).forEach((id,i)=>{const w=wins[id];if(w.prev)toggleMax(id);Object.assign(w.el.style,{left:90+i*26+'px',top:8+i*26+'px'});toFront(id)})}
 desk.addEventListener('contextmenu',e=>{if(e.target.closest('.win'))return;e.preventDefault();popup([['Cascade windows',cascade],['Minimize all',()=>Object.keys(wins).forEach(minimize)],null,['Display settings',()=>open('disp')],['About',about]],e.clientX,e.clientY)});
 desk.addEventListener('pointerdown',e=>{if(e.target===desk||e.target.id==='icons')$$('.ico').forEach(x=>x.classList.remove('sel'))});
-const sb=$('#startbtn');sb.innerHTML=I.logo+'<span>Start</span>';
-sb.onclick=()=>{if($('#start')){closePop();return}closePop();beep(587);pop=el('<div class="pop" id="start" role="menu"><div class="side">Tidewater 96</div><div class="list"></div></div>');const l=$('.list',pop);
+const sb=$('#startbtn');sb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1683d8" d="M2 3.5 10.5 2v9H2zM12 1.8 22 0v11H12zM2 13h8.5v9L2 20.5zM12 13h10v11l-10-1.8z"/></svg><span>Start</span>';
+sb.onclick=()=>{if($('#start')){closePop();return}closePop();beep(587);pop=el('<div class="pop" id="start" role="menu"><div class="side">Tidewater 96</div><input id="tw-start-search" type="search" placeholder="Search apps and settings…" aria-label="Search apps and settings"><div class="list"></div></div>');const l=$('.list',pop);const startSearch=$('#tw-start-search',pop);startSearch.addEventListener('input',()=>{const q=startSearch.value.toLowerCase();[...l.querySelectorAll('button')].forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q));[...l.querySelectorAll('hr')].forEach(x=>x.hidden=!!q)});
 const add=(icon,name,fn)=>{const b=el(`<button role="menuitem">${I[icon]}${name}</button>`);b.onclick=()=>{closePop();fn()};l.append(b)};
 LIST.forEach(id=>add(APPS[id].icon,APPS[id].title,()=>open(id)));l.append(el('<hr>'));add('logo','Show desktop',()=>Object.keys(wins).forEach(minimize));add('off','Shut down…',shutdown);
 document.body.append(pop);popBtn=sb;sb.classList.add('down');sb.setAttribute('aria-expanded','true');$('button',pop).focus({preventScroll:true})};
